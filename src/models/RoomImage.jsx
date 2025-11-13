@@ -1,3 +1,4 @@
+// models/RoomImage.js - Con soporte para CloudinaryPublicId
 import pool from '@/utils/db';
 
 const RoomImage = {
@@ -7,7 +8,8 @@ const RoomImage = {
         SELECT 
           IDImagen, 
           IDHabitacion, 
-          RutaImagen, 
+          RutaImagen,
+          CloudinaryPublicId,
           EsPrincipal
         FROM 
           RoomImage
@@ -30,7 +32,8 @@ const RoomImage = {
         SELECT 
           IDImagen, 
           IDHabitacion, 
-          RutaImagen, 
+          RutaImagen,
+          CloudinaryPublicId,
           EsPrincipal
         FROM 
           RoomImage
@@ -69,10 +72,11 @@ const RoomImage = {
       }
 
       const [result] = await pool.query(
-        'INSERT INTO RoomImage (IDHabitacion, RutaImagen, EsPrincipal) VALUES (?, ?, ?)',
+        'INSERT INTO RoomImage (IDHabitacion, RutaImagen, CloudinaryPublicId, EsPrincipal) VALUES (?, ?, ?, ?)',
         [
           imageData.IDHabitacion,
           imageData.RutaImagen,
+          imageData.CloudinaryPublicId || null,
           imageData.EsPrincipal ? 1 : 0
         ]
       );
@@ -83,6 +87,7 @@ const RoomImage = {
           IDImagen: result.insertId,
           IDHabitacion: imageData.IDHabitacion,
           RutaImagen: imageData.RutaImagen,
+          CloudinaryPublicId: imageData.CloudinaryPublicId,
           EsPrincipal: imageData.EsPrincipal
         }
       };

@@ -1,8 +1,8 @@
-// controllers/roomImageController.js - Versión para localhost
+// controllers/roomImageController.js - Versión con Cloudinary
 import RoomImage from '@/models/RoomImage';
 import { IncomingForm } from 'formidable';
+import cloudinary from '@/utils/cloudinary';
 import fs from 'fs';
-import path from 'path';
 
 export const config = {
   api: {
@@ -118,44 +118,57 @@ const roomImageController = {
             });
           }
 
-          // Crear directorio si no existe
-          const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'room-images');
-          if (!fs.existsSync(uploadDir)) {
-            fs.mkdirSync(uploadDir, { recursive: true });
-          }
-
-          // Generar nombre único
-          const fileExt = path.extname(file.originalFilename || file.newFilename || '.jpg');
-          const fileName = `room_${roomId}_${Date.now()}${fileExt}`;
-          const filePath = path.join(uploadDir, fileName);
-          
-          // Mover archivo a la carpeta de uploads
-          fs.copyFileSync(file.filepath, filePath);
+          // Subir imagen a Cloudinary
+          const uploadResult = await cloudinary.uploader.upload(file.filepath, {
+            folder: 'hotel/room-images', // Carpeta en Cloudinary
+            public_id: `room_${roomId}_${Date.now()}`, // ID único
+            resource_type: 'image',
+            transformation: [
+              { width: 1200, height: 800, crop: 'limit' }, // Limitar tamaño
+              { quality: 'auto' }, // Calidad automática
+              { fetch_format: 'auto' } // Formato automático
+            ]
+          });
           
           // Limpiar archivo temporal
           fs.unlinkSync(file.filepath);
           
-          // URL relativa para la base de datos
-          const imageUrl = `/uploads/room-images/${fileName}`;
+          // URL de Cloudinary
+          const imageUrl = uploadResult.secure_url;
+          const publicId = uploadResult.public_id;
           
           // Guardar en base de datos
           const result = await RoomImage.addImage({
             IDHabitacion: roomId,
             RutaImagen: imageUrl,
+            CloudinaryPublicId: publicId, // Guardar el public_id para poder eliminar después
             EsPrincipal: isPrimary
           });
           
           res.status(201).json({
             success: true,
-            message: 'Imagen subida correctamente',
+            message: 'Imagen subida correctamente a Cloudinary',
             image: result.image
           });
           
         } catch (uploadError) {
           console.error('Error al procesar la imagen:', uploadError);
+          
+          // Limpiar archivo temporal si existe
+          if (files.image) {
+            const file = Array.isArray(files.image) ? files.image[0] : files.image;
+            try {
+              if (fs.existsSync(file.filepath)) {
+                fs.unlinkSync(file.filepath);
+              }
+            } catch (cleanupError) {
+              console.error('Error al limpiar archivo temporal:', cleanupError);
+            }
+          }
+          
           res.status(500).json({
             success: false,
-            message: 'Error al subir la imagen',
+            message: 'Error al subir la imagen a Cloudinary',
             error: uploadError.message
           });
         }
@@ -234,18 +247,14 @@ const roomImageController = {
       const images = await RoomImage.getImagesByRoomId(roomId);
       const imageToDelete = images.find(img => img.IDImagen.toString() === imageId.toString());
       
-      if (imageToDelete && imageToDelete.RutaImagen) {
+      if (imageToDelete && imageToDelete.CloudinaryPublicId) {
         try {
-          // Construir ruta completa del archivo
-          const filePath = path.join(process.cwd(), 'public', imageToDelete.RutaImagen);
-          
-          // Eliminar archivo físico si existe
-          if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
-          }
-        } catch (fileError) {
-          console.warn('Error al eliminar archivo físico:', fileError);
-          // Continuar con la eliminación de la BD aunque falle el archivo
+          // Eliminar de Cloudinary
+          await cloudinary.uploader.destroy(imageToDelete.CloudinaryPublicId);
+          console.log('Imagen eliminada de Cloudinary:', imageToDelete.CloudinaryPublicId);
+        } catch (cloudinaryError) {
+          console.warn('Error al eliminar de Cloudinary:', cloudinaryError);
+          // Continuar con la eliminación de la BD aunque falle Cloudinary
         }
       }
 

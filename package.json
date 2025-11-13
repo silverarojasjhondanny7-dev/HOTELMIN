@@ -18,6 +18,7 @@
     "bcryptjs": "^3.0.2",
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.9",
+    "cloudinary": "^2.8.0",
     "crypto-js": "^4.2.0",
     "date-fns": "^4.1.0",
     "exceljs": "^4.4.0",
