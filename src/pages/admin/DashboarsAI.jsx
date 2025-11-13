@@ -406,13 +406,9 @@ export default function DashboardAI() {
 
   const examplePrompts = [
     '📊 Muéstrame los ingresos mensuales del 2025',
-    '🏨 Ocupación actual por tipo de habitación',
     '📈 Últimas 10 reservas con detalles',
     '💰 Ingresos de la última semana',
     '🌎 ¿De dónde vienen mis huéspedes?',
-    '🛏️ Habitaciones más reservadas',
-    '📋 Lista de huéspedes del mes actual',
-    '💳 Resumen de pagos pendientes',
   ];
 
   return (
