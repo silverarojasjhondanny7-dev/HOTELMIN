@@ -1,0 +1,1189 @@
+.container {
+width: calc(100% - var(--sidebar-width));
+margin-left: var(--sidebar-width);
+height: calc(100% - var(--topbar-height));
+margin-top: var(--topbar-height);
+padding: 1.08rem;
+transition: all var(--transition-speed) ease;
+}
+
+/* Estilos personalizados para el scrollbar - más delgado */
+.modal {
+scrollbar-width: thin;
+scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.modal::-webkit-scrollbar {
+width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+background: #f7fafc;
+border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+background: #cbd5e0;
+border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+background: #a0aec0;
+}
+
+.headerRow {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1.08rem;
+padding-bottom: 0.54rem;
+border-bottom: 2.7px solid #2c82f3;
+}
+
+.title {
+color: var(--light-text);
+font-size: 1.35rem;
+font-weight: 600;
+margin: 0;
+padding: 0;
+}
+
+.floorSelector {
+display: flex;
+align-items: center;
+gap: 0.72rem;
+}
+
+.floorSelector label {
+font-size: 0.81rem;
+font-weight: 500;
+color: var(--light-text);
+}
+
+.floorSelector select {
+padding: 0.36rem 0.72rem;
+border: 0.9px solid var(--light-border);
+border-radius: 3.6px;
+font-size: 0.81rem;
+background-color: white;
+color: var(--light-text);
+min-width: 162px;
+cursor: pointer;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.floorSelector select:focus {
+outline: none;
+border-color: var(--light-primary);
+box-shadow: 0 0 0 1.8px rgba(44, 130, 243, 0.2);
+}
+
+.errorMessage {
+border-radius: 3.6px;
+padding: 0.72rem 0.9rem;
+margin-bottom: 0.9rem;
+display: flex;
+align-items: center;
+font-size: 0.81rem;
+animation: fadeIn 0.27s ease-in-out;
+background-color: #fdecea;
+color: #d32f2f;
+border: 0.9px solid #f44336;
+}
+
+.errorMessage svg {
+margin-right: 0.45rem;
+}
+
+.roomsTableContainer {
+margin-top: 1.08rem;
+overflow-x: auto;
+}
+
+.roomsTable {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+box-shadow: var(--light-shadow);
+border-radius: 5.4px;
+overflow: hidden;
+}
+
+.roomsTable thead {
+background-color: var(--table-header-bg);
+}
+
+.roomsTable th {
+padding: 0.5rem;
+text-align: left;
+color: var(--table-header-text);
+font-size: 0.765rem;
+font-weight: 600;
+}
+
+.roomsTable td {
+padding: 0.2rem;
+border-bottom: 0.9px solid var(--light-border);
+color: var(--light-text);
+font-size: 0.81rem;
+transition: background-color 0.2s;
+}
+
+.roomsTable tr:hover {
+background-color: transparent;
+}
+
+.roomsTable tr:last-child td {
+border-bottom: none;
+}
+
+.loading, .loadingContainer {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.45rem;
+padding: 0.9rem;
+color: var(--light-text-secondary);
+font-size: 0.81rem;
+}
+
+.loadingContainer {
+height: 90vh;
+}
+
+.noRoomsMessage {
+text-align: center;
+padding: 1.35rem !important;
+color: var(--light-text-secondary) !important;
+font-style: italic;
+}
+
+.status {
+display: inline-block;
+padding: 0.18rem 0.36rem;
+border-radius: 2.7px;
+font-size: 0.72rem;
+font-weight: 500;
+}
+
+.available {
+background-color: var(--status-available-bg);
+color: var(--status-available-text);
+}
+
+.occupied {
+background-color: var(--status-occupied-bg);
+color: var(--status-occupied-text);
+}
+
+.maintenance {
+background-color: var(--status-maintenance-bg);
+color: var(--status-maintenance-text);
+}
+
+.registerButton {
+background-color: var(--light-primary);
+color: white;
+border: none;
+border-radius: 3.6px;
+padding: 0.36rem 0.72rem;
+font-size: 0.765rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 0.36rem;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.registerButton:hover {
+background-color: var(--light-primary-hover);
+transform: translateY(-2px);
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.registerButton:active {
+transform: translateY(1px);
+}
+
+.registerButton:disabled {
+opacity: 0.7;
+cursor: not-allowed;
+}
+
+.modalOverlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: rgba(0, 0, 0, 0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1100;
+backdrop-filter: blur(3px);
+transition: backdrop-filter 0.3s ease;
+}
+
+.modal {
+background-color: white;
+border-radius: 7.2px;
+box-shadow: var(--light-shadow);
+width: 420px;
+max-width: 95%;
+max-height: 85vh;
+overflow-y: auto;
+animation: modalFadeIn 0.27s ease-out;
+transition: all 0.3s ease;
+}
+
+.modal:hover {
+box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.modalHeader {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.75rem 0.9rem;
+border-bottom: 2px solid #2c82f3;
+background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.modalHeader h2 {
+margin: 0;
+font-size: 1.1rem;
+color: var(--light-text);
+font-weight: 600;
+}
+
+.modalHeader button {
+background: #6c757d;
+border: none;
+color: white;
+width: 20px;
+height: 20px;
+border-radius: 3px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.18s;
+font-size: 0.7rem;
+}
+
+.modalHeader button:hover {
+background-color: #5a6268;
+}
+
+.modalBody {
+padding: 0.8rem;
+}
+
+.roomInfo {
+background: linear-gradient(to right, #f8f9fa, #f0f3fa);
+border: 0.9px solid var(--light-border);
+border-left: 3px solid #2c82f3;
+border-radius: 4px;
+padding: 0.7rem;
+margin-bottom: 0.8rem;
+box-shadow: 0 1px 3px rgba(44, 130, 243, 0.06);
+}
+
+.roomInfo p {
+margin: 0.25rem 0;
+font-size: 0.78rem;
+color: var(--light-text-secondary);
+display: flex;
+align-items: center;
+}
+
+.roomInfo p strong {
+color: #3850b7;
+margin-right: 5px;
+min-width: 75px;
+font-size: 0.76rem;
+}
+
+.form {
+padding: 0.4rem 0;
+}
+
+.formRow {
+display: flex;
+gap: 0.6rem;
+margin-bottom: 0.5rem;
+}
+
+.formGroup {
+margin-bottom: 0.5rem;
+position: relative;
+flex: 1;
+}
+
+.formGroup label {
+display: block;
+margin-bottom: 0.15rem;
+font-size: 0.74rem;
+color: var(--light-text);
+font-weight: 500;
+display: flex;
+align-items: center;
+}
+
+.formGroup label svg {
+margin-right: 0.15rem;
+color: #2c82f3;
+font-size: 0.7rem;
+}
+
+.formGroup input, 
+.formGroup select {
+width: 100%;
+padding: 0.32rem 0.32rem 0.32rem 1.6rem;
+border: 0.9px solid var(--light-border);
+border-radius: 4px;
+font-size: 0.74rem;
+color: var(--light-text);
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formGroup input:focus, 
+.formGroup select:focus {
+outline: none;
+border-color: var(--light-primary);
+box-shadow: 0 0 0 2px rgba(56, 80, 183, 0.15);
+}
+
+.formGroup .inputIcon {
+position: absolute;
+left: 0.55rem;
+top: 50%;
+transform: translateY(-50%);
+margin-top: 8px;
+color: #6c757d;
+font-size: 0.7rem;
+}
+
+.errorText {
+color: #d32f2f;
+font-size: 0.65rem;
+margin-top: 0.15rem;
+display: block;
+}
+
+.documentInputGroup {
+position: relative;
+}
+
+.documentInputWrapper input {
+width: 100%;
+padding-left: 2rem;
+padding-right: 38px;
+}
+
+.documentInputWrapper .inputIcon {
+position: absolute;
+left: 0.7rem;
+top: 50%;
+transform: translateY(-50%);
+color: #6c757d;
+font-size: 0.7rem;
+z-index: 1;
+pointer-events: none;
+}
+
+.searchButton {
+position: absolute;
+right: 0rem;
+top: 70%;
+transform: translateY(-50%);
+background-color: var(--light-primary);
+color: white;
+border: none;
+border-radius: 3px;
+width: 28px;
+height: 28px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+z-index: 2;
+}
+
+.searchButton:hover {
+background-color: var(--light-primary-hover);
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.searchButton:disabled {
+background-color: #a0aec0;
+cursor: not-allowed;
+}
+
+.searchButton svg {
+font-size: 0.75rem;
+}
+
+.pagoInfoDisplay {
+background-color: #edf2ff;
+border: 1px solid #c5dcff;
+border-left: 3px solid #3850b7;
+border-radius: 4px;
+padding: 8px 10px;
+font-size: 0.76rem;
+color: var(--light-text);
+display: flex;
+align-items: center;
+transition: box-shadow 0.2s ease;
+}
+
+.pagoInfoDisplay:hover {
+box-shadow: 0 1px 3px rgba(56, 80, 183, 0.1);
+}
+
+.pagoInfoDisplay svg {
+color: #3850b7;
+margin-right: 6px;
+font-size: 0.8rem;
+}
+
+.formActions {
+display: flex;
+justify-content: flex-end;
+gap: 0.6rem;
+margin-top: 0.8rem;
+padding-top: 0.6rem;
+border-top: 1px solid #e9ecef;
+}
+
+.formActions button {
+padding: 0.4rem 0.8rem;
+border-radius: 3.6px;
+font-size: 0.78rem;
+font-weight: 500;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 0.3rem;
+transition: background-color 0.3s ease, box-shadow 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+.cancelButton {
+background-color: #6c757d;
+border: none;
+color: white;
+}
+
+.cancelButton:hover {
+background-color: #5a6268;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.submitButton {
+background-color: var(--light-primary);
+border: none;
+color: white;
+}
+
+.submitButton:hover {
+background-color: var(--light-primary-hover);
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.submitButton::after {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 5px;
+height: 5px;
+background: rgba(255, 255, 255, 0.5);
+opacity: 0;
+border-radius: 100%;
+transform: scale(1, 1) translate(-50%);
+transform-origin: 50% 50%;
+}
+
+.submitButton:hover::after {
+animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+}
+100% {
+    transform: scale(20, 20);
+    opacity: 0;
+}
+}
+
+.submitButton:disabled, .cancelButton:disabled {
+opacity: 0.7;
+cursor: not-allowed;
+}
+
+.pagoInfo {
+background-color: #f0f7ff;
+border-radius: 6px;
+padding: 12px;
+margin: 12px 0;
+border: 1px solid #d1e3ff;
+}
+
+.pagoInfo p {
+margin: 6px 0;
+font-size: 0.84rem;
+color: var(--light-text);
+}
+
+.successMessage {
+text-align: center;
+padding: 1rem;
+background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+border-radius: 6px;
+border: 1px solid #10b981;
+margin-bottom: 0.8rem;
+animation: fadeIn 0.27s ease-in-out;
+transition: all 0.3s ease;
+box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.successMessage p {
+margin: 6px 0;
+color: #065f46;
+font-size: 0.8rem;
+}
+
+.successMessage p strong {
+color: #047857;
+font-size: 0.82rem;
+}
+
+.successIcon {
+font-size: 2rem;
+margin: 0 auto 12px;
+color: #10b981;
+display: flex;
+justify-content: center;
+}
+
+.successMessage svg {
+margin-right: 0.4rem;
+}
+
+.reservationInfo {
+background: white;
+border-radius: 6px;
+padding: 0.8rem;
+margin-top: 0.8rem;
+border: 1px solid #e5e7eb;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.reservationInfo h3 {
+margin: 0 0 0.6rem 0;
+font-size: 0.9rem;
+color: #374151;
+font-weight: 600;
+border-bottom: 1px solid #e5e7eb;
+padding-bottom: 0.4rem;
+}
+
+.reservationInfo p {
+margin: 0.3rem 0;
+font-size: 0.75rem;
+color: #6b7280;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.reservationInfo p strong {
+color: #374151;
+font-weight: 500;
+min-width: 100px;
+}
+
+.sectionTitle {
+font-size: 0.85rem;
+font-weight: 600;
+color: #374151;
+margin: 0.8rem 0 0.5rem 0;
+padding: 0.4rem 0;
+border-bottom: 1px solid #e5e7eb;
+display: flex;
+align-items: center;
+}
+
+.sectionTitle::before {
+content: '';
+width: 3px;
+height: 0.85rem;
+background-color: #2c82f3;
+margin-right: 0.5rem;
+border-radius: 2px;
+}
+
+.spinner {
+display: inline-block;
+width: 18px;
+height: 18px;
+border: 2px solid rgba(56, 80, 183, 0.3);
+border-radius: 50%;
+border-top-color: var(--light-primary);
+animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+.selectedRoom {
+position: relative;
+animation: selectedPulse 2s infinite;
+background-color: rgba(56, 80, 183, 0.05);
+}
+
+@keyframes selectedPulse {
+0% {
+    box-shadow: 0 0 0 0 rgba(56, 80, 183, 0.4);
+}
+70% {
+    box-shadow: 0 0 0 6px rgba(56, 80, 183, 0);
+}
+100% {
+    box-shadow: 0 0 0 0 rgba(56, 80, 183, 0);
+}
+}
+
+.tooltip {
+position: relative;
+display: inline-block;
+}
+
+.tooltip .tooltipText {
+visibility: hidden;
+width: 120px;
+background-color: #333;
+color: #fff;
+text-align: center;
+border-radius: 6px;
+padding: 5px;
+position: absolute;
+z-index: 1;
+bottom: 125%;
+left: 50%;
+transform: translateX(-50%);
+opacity: 0;
+transition: opacity 0.3s;
+font-size: 0.7rem;
+}
+
+.tooltip .tooltipText::after {
+content: "";
+position: absolute;
+top: 100%;
+left: 50%;
+margin-left: -5px;
+border-width: 5px;
+border-style: solid;
+border-color: #333 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltipText {
+visibility: visible;
+opacity: 1;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-7.2px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalFadeIn {
+from { opacity: 0; transform: translateY(-18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1024px) {
+.container {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+}
+}
+
+@media (max-width: 768px) {
+.container {
+    width: 100%;
+    margin-left: 0;
+    padding: 0.72rem;
+    padding-top: 2.88rem;
+}
+.roomsTable { font-size: 0.765rem; }
+.headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.72rem;
+}
+.floorSelector {
+    width: 100%;
+}
+.floorSelector select { width: 100%; }
+.formRow {
+    flex-direction: column;
+    gap: 0.36rem;
+}
+.modal {
+    width: 95%;
+}
+}
+
+@media (max-width: 576px) {
+.modal { 
+    width: 95%;
+    max-height: 90vh;
+}
+.roomInfo { 
+    padding: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+.modalBody, .modalHeader { 
+    padding: 0.6rem;
+}
+.modalHeader {
+    padding: 0.6rem 0.7rem;
+}
+.searchButton {
+    width: 22px;
+    height: 22px;
+}
+.pagoInfoDisplay {
+    font-size: 0.72rem;
+    padding: 6px 8px;
+}
+.successIcon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+.formActions {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+}
+.formActions button {
+    width: 100%;
+    justify-content: center;
+    padding: 0.45rem 0.8rem;
+}
+.reservationInfo {
+    padding: 0.6rem;
+}
+.reservationInfo p {
+    font-size: 0.72rem;
+    margin: 0.25rem 0;
+}
+.successMessage {
+    padding: 0.8rem;
+}
+.successMessage p {
+    font-size: 0.75rem;
+}
+}
+
+/* Estilos para el calendario */
+.calendarSection {
+  margin-bottom: 0.8rem;
+}
+
+.calendarContainer {
+  background: white;
+  border-radius: 7.2px;
+  box-shadow: var(--light-shadow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.9px solid var(--light-border);
+  max-height: 40%;
+  max-width: 100%;
+}
+
+/* Estilos principales del calendario */
+.calendarContainer .react-calendar {
+  width: 100%;
+  max-width: 100%;
+  background: white;
+  border: none;
+  font-family: inherit;
+  line-height: 1.125em;
+}
+
+.calendarContainer .react-calendar--selectRange .react-calendar__tile--hover {
+  background-color: #e6f3ff;
+}
+
+.calendarContainer .react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--light-text-secondary);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.calendarContainer .react-calendar__month-view__weekdays__weekday {
+  padding: 0.3rem 0;
+  text-decoration: none;
+}
+
+.calendarContainer .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+  color: var(--light-text-secondary);
+}
+
+.calendarContainer .react-calendar__navigation {
+  display: flex;
+  height: 44px;
+  margin-bottom: 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #2c82f3;
+}
+
+.calendarContainer .react-calendar__navigation button {
+  min-width: 44px;
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--light-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0.4rem 0.6rem;
+}
+
+.calendarContainer .react-calendar__navigation button:hover {
+  background-color: rgba(44, 130, 243, 0.1);
+  color: var(--light-primary);
+}
+
+.calendarContainer .react-calendar__navigation button:disabled {
+  background-color: transparent;
+  color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.calendarContainer .react-calendar__navigation__label {
+  font-weight: 600;
+  color: var(--light-text);
+  font-size: 0.85rem;
+}
+
+.calendarContainer .react-calendar__month-view__days__day--weekend {
+  color: #d32f2f;
+}
+
+.calendarContainer .react-calendar__tile {
+  max-width: 100%;
+  padding: 0.4rem 0.2rem;
+  background: white;
+  border: none;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 0.75rem;
+  color: var(--light-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border-radius: 0;
+}
+
+.calendarContainer .react-calendar__tile:hover {
+  background-color: #f0f7ff;
+  color: var(--light-primary);
+}
+
+.calendarContainer .react-calendar__tile--active {
+  background: var(--light-primary);
+  color: white;
+}
+
+.calendarContainer .react-calendar__tile--active:hover {
+  background: var(--light-primary-hover);
+}
+
+.calendarContainer .react-calendar__tile--now {
+  background: #fff3cd;
+  color: #856404;
+  font-weight: 600;
+}
+
+.calendarContainer .react-calendar__tile--now:hover {
+  background: #ffeaa7;
+}
+
+.calendarContainer .react-calendar__tile--hasActive {
+  background: var(--light-primary);
+  color: white;
+}
+
+.calendarContainer .react-calendar__tile--hasActive:hover {
+  background: var(--light-primary-hover);
+}
+
+.calendarContainer .react-calendar__tile--rangeStart {
+  border-radius: 4px 0 0 4px;
+  background: var(--light-primary);
+  color: white;
+}
+
+.calendarContainer .react-calendar__tile--rangeEnd {
+  border-radius: 0 4px 4px 0;
+  background: var(--light-primary);
+  color: white;
+}
+
+.calendarContainer .react-calendar__tile--rangeBetween {
+  background: rgba(44, 130, 243, 0.15);
+  color: var(--light-primary);
+}
+
+.calendarContainer .react-calendar__tile--rangeBetween:hover {
+  background: rgba(44, 130, 243, 0.25);
+}
+
+.calendarContainer .react-calendar__tile:disabled {
+  background-color: #f5f5f5;
+  color: #bdbdbd;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.calendarContainer .react-calendar__tile:disabled:hover {
+  background-color: #f5f5f5;
+  color: #bdbdbd;
+}
+
+/* Fechas ocupadas */
+.bookedDate {
+  background-color: #fdecea !important;
+  color: #d32f2f !important;
+  cursor: not-allowed !important;
+  position: relative;
+}
+
+.bookedDate::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  background-color: #d32f2f;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bookedDate::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  background-color: #d32f2f;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.bookedDate:hover {
+  background-color: #fdecea !important;
+  color: #d32f2f !important;
+}
+
+/* Leyenda del calendario */
+.calendarLegend {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.6rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-top: 1px solid var(--light-border);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--light-text-secondary);
+}
+
+.availableColor {
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border: 1px solid var(--light-border);
+  border-radius: 2px;
+}
+
+.bookedColor {
+  width: 12px;
+  height: 12px;
+  background-color: #fdecea;
+  border: 1px solid #d32f2f;
+  border-radius: 2px;
+  position: relative;
+}
+
+.bookedColor::before,
+.bookedColor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 60%;
+  background-color: #d32f2f;
+  transform: translate(-50%, -50%);
+}
+
+.bookedColor::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bookedColor::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.selectedColor {
+  width: 12px;
+  height: 12px;
+  background-color: var(--light-primary);
+  border: 1px solid var(--light-primary);
+  border-radius: 2px;
+}
+
+/* Información de fechas seleccionadas */
+.selectedDatesInfo {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e6f3ff 100%);
+  border: 1px solid #c5dcff;
+  border-left: 3px solid var(--light-primary);
+  border-radius: 4px;
+  padding: 0.6rem;
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--light-text);
+}
+
+.dateInfo svg {
+  color: var(--light-primary);
+  font-size: 0.7rem;
+  width: 14px;
+}
+
+.dateInfo span {
+  font-weight: 500;
+}
+
+/* Fechas bloqueadas en el calendario */
+.bookedDate {
+  background-color: #ffdddd;
+  color: #cc0000;
+  text-decoration: line-through;
+}
+
+.bookedDate:hover {
+  background-color: #ffbbbb !important;
+}
+
+/* Leyenda del calendario */
+.calendarLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.availableColor {
+  width: 15px;
+  height: 15px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+}
+
+.bookedColor {
+  width: 15px;
+  height: 15px;
+  background-color: #ffdddd;
+  border: 1px solid #cc0000;
+}
+
+.selectedColor {
+  width: 15px;
+  height: 15px;
+  background-color: #0066cc;
+  border: 1px solid #003366;
+}
+
+/* Responsive para calendario */
+@media (max-width: 576px) {
+  .calendarContainer .react-calendar__tile {
+    padding: 0.3rem 0.1rem;
+    font-size: 0.7rem;
+  }
+  
+  .calendarContainer .react-calendar__navigation button {
+    min-width: 36px;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.4rem;
+  }
+  
+  .calendarContainer .react-calendar__month-view__weekdays {
+    font-size: 0.6rem;
+    padding: 0.3rem 0;
+  }
+  
+  .calendarLegend {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .legendItem {
+    font-size: 0.65rem;
+  }
+  
+  .selectedDatesInfo {
+    padding: 0.5rem;
+  }
+  
+  .dateInfo {
+    font-size: 0.7rem;
+  }
+}

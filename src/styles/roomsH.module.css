@@ -1,0 +1,463 @@
+/* Layout principal */
+.container {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  height: calc(100% - var(--topbar-height));
+  margin-top: var(--topbar-height);
+  padding: 1.08rem;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Cabecera de la página */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.72rem;
+  padding-bottom: 0.54rem;
+  border-bottom: 2.7px solid #2c82f3;
+}
+
+.title {
+  color: var(--light-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Grupo de botones */
+.buttonGroup {
+  display: flex;
+  gap: 0.72rem;
+  align-items: center;
+}
+
+/* Botones de acción */
+.addButton {
+  background-color: var(--light-primary);
+  color: white;
+  border: none;
+  border-radius: 3.6px;
+  cursor: pointer;
+  transition: background-color 0.18s;
+  padding: 0.432rem 0.72rem;
+  font-size: 0.81rem;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  box-shadow: var(--light-shadow);
+}
+
+.addButton:hover {
+  background-color: var(--light-primary-hover);
+}
+
+.typeButton {
+  background-color: var(--light-primary);
+}
+
+.typeButton:hover {
+  background-color: var(--light-primary-hover);
+}
+
+/* Mensajes de estado */
+.successMessage, .errorMessage {
+  border-radius: 3.6px;
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.81rem;
+  animation: fadeIn 0.27s ease-in-out;
+}
+
+.successMessage {
+  background-color: #e6f7e6;
+  color: #2e7d32;
+  border: 0.9px solid #4caf50;
+}
+
+.errorMessage {
+  background-color: #fdecea;
+  color: #d32f2f;
+  border: 0.9px solid #f44336;
+}
+
+.successMessage svg, .errorMessage svg {
+  margin-right: 0.45rem;
+}
+
+/* Contenedor de tabla */
+.tableContainer {
+  overflow-x: auto;
+  margin-top: 0.72rem;
+  background-color: white;
+  border-radius: 5.4px;
+  box-shadow: var(--light-shadow);
+}
+
+/* Estilos de tabla */
+.roomsTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.81rem;
+  overflow: hidden;
+}
+
+.roomsTable thead th {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  padding: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.765rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.roomsTable th:first-child {
+  border-top-left-radius: 5.4px;
+}
+
+.roomsTable th:last-child {
+  border-top-right-radius: 5.4px;
+}
+
+.roomsTable tbody tr {
+  border-bottom: 0.9px solid var(--table-border);
+  transition: background-color 0.2s;
+  line-height: 1.08;
+}
+
+.roomsTable tbody tr:hover {
+  background-color: var(--table-row-hover);
+}
+
+.roomsTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.roomsTable td {
+  padding: 0.45rem 0.72rem;
+  vertical-align: middle;
+  color: var(--light-text);
+}
+
+/* Estado de habitaciones */
+.status {
+  display: inline-block;
+  padding: 0.18rem 0.36rem;
+  border-radius: 2.7px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.disponible {
+  background-color: var(--status-disponible-bg);
+  color: var(--status-disponible-text);
+}
+
+.ocupada {
+  background-color: var(--status-ocupada-bg);
+  color: var(--status-ocupada-text);
+}
+
+.mantenimiento {
+  background-color: var(--status-mantenimiento-bg);
+  color: var(--status-mantenimiento-text);
+}
+
+/* Botones de acciones */
+.actionButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.36rem;
+  margin-right: 0.36rem;
+  border-radius: 3.6px;
+  transition: background-color 0.18s;
+  color: var(--btn-edit-bg);
+}
+
+.actionButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--btn-edit-hover);
+}
+
+.deleteButton {
+  color: var(--btn-delete-bg);
+}
+
+.deleteButton:hover {
+  color: var(--btn-delete-hover);
+}
+
+/* Mensaje sin datos */
+.noDataMessage {
+  text-align: center;
+  padding: 1.35rem;
+  color: var(--light-text-secondary);
+  font-size: 0.81rem;
+  font-style: italic;
+  background-color: rgba(201, 208, 227, 0.2);
+  border-radius: 5.4px;
+  border: 0.9px dashed var(--light-border);
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-7.2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading spinner */
+.loading, .loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  color: var(--light-text-secondary);
+  font-size: 0.81rem;
+}
+
+.loadingContainer {
+  height: 90vh;
+}
+
+/* Estilos para modales */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.modal, .modalContent {
+  background-color: white;
+  border-radius: 7.2px;
+  box-shadow: var(--light-shadow);
+  width: 450px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.27s ease-out;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem;
+  border-bottom: 2.7px solid #2c82f3;
+  background-color: #f8f9fa;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--light-text);
+  font-weight: 600;
+}
+
+.closeButton {
+  background: var(--cancel-button-bg);
+  border: none;
+  color: white;
+  width: 21.6px;
+  height: 21.6px;
+  border-radius: 3.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+
+.closeButton:hover {
+  background-color: var(--cancel-button-hover);
+}
+
+/* Formulario del modal */
+.form {
+  padding: 0.9rem 0;
+}
+
+.formGroup {
+  margin-bottom: 0.9rem;
+  padding: 0 0.9rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.36rem;
+  font-size: 0.765rem;
+  color: var(--light-text);
+  font-weight: 500;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.54rem;
+  border: 0.9px solid var(--light-border);
+  border-radius: 3.6px;
+  font-size: 0.81rem;
+  color: var(--light-text);
+  transition: border-color 0.18s;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--light-primary);
+  box-shadow: 0 0 0 1.8px rgba(44, 130, 243, 0.2);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.9rem;
+  gap: 0.72rem;
+  border-top: 0.9px solid var(--light-border);
+  background-color: #f8f9fa;
+}
+
+.cancelButton, .submitButton, .confirmButton {
+  padding: 0.45rem 0.9rem;
+  border-radius: 3.6px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  transition: background-color 0.18s;
+  border: none;
+}
+
+.cancelButton {
+  background-color: var(--cancel-button-bg);
+  color: white;
+}
+
+.cancelButton:hover {
+  background-color: var(--cancel-button-hover);
+}
+
+.submitButton {
+  background-color: var(--btn-submit-bg);
+  color: white;
+}
+
+.submitButton:hover {
+  background-color: var(--btn-submit-hover);
+}
+
+.confirmButton {
+  background-color: var(--confirm-button-bg);
+  color: white;
+}
+
+.confirmButton:hover {
+  background-color: var(--confirm-button-hover);
+}
+
+.submitButton:disabled, .cancelButton:disabled, .confirmButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Botón de Check-Out */
+.checkOutButton {
+  background-color: var(--checkout-button-bg);
+  color: white;
+  border: none;
+  border-radius: 3.6px;
+  padding: 0.36rem 0.72rem;
+  font-size: 0.765rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  transition: background-color 0.18s;
+}
+
+.checkOutButton:hover {
+  background-color: var(--checkout-button-hover);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin-left: 0;
+    padding: 0.72rem;
+    padding-top: 2.88rem;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.72rem;
+  }
+  .roomsTable { 
+    font-size: 0.765rem; 
+  }
+  .roomsTable td {
+    font-size: 0.72rem;
+    padding: 0.36rem 0.54rem;
+  }
+  .buttonGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .addButton {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .actionButton {
+    padding: 0.27rem;
+    margin-right: 0.18rem;
+  }
+  .modal, .modalContent { 
+    width: 95%; 
+  }
+  .buttonGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+  .addButton {
+    width: 100%;
+  }
+}

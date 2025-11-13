@@ -1,0 +1,553 @@
+/* Contenedor principal */
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #1a2530;
+  font-family: var(--font-secondary);
+  color: var(--text-color);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Overlay con imagen de fondo */
+.loginOverlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 90vh;
+  background-image: url('/images/hotel-luxury-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.loginOverlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(28, 35, 49, 0.75);
+  backdrop-filter: blur(2.7px);
+}
+
+/* Caja de login */
+.loginBox {
+  width: 351px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 7.2px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+  padding: 1.512rem;
+  position: relative;
+  z-index: 10;
+  animation: fadeIn 0.9s ease-in-out;
+  border: 0.9px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.loginBox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 4.5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+}
+
+/* Encabezado */
+.loginHeader {
+  text-align: center;
+  margin-bottom: 1.35rem;
+}
+
+.logoIcon {
+  font-size: 1.98rem;
+  color: var(--accent-color);
+  margin-bottom: 0.432rem;
+  filter: drop-shadow(0 1.8px 3.6px rgba(0, 0, 0, 0.15));
+}
+
+.loginTitle {
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 0.162rem;
+  letter-spacing: 0.72px;
+  line-height: 1.1;
+}
+
+.loginSubtitle {
+  font-family: var(--font-secondary);
+  font-size: 0.81rem;
+  color: var(--text-light);
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* Formulario */
+.loginForm {
+  margin-top: 0.972rem;
+}
+
+.formGroup {
+  margin-bottom: 0.972rem;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 0.765rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--primary-dark);
+  letter-spacing: 0.54px;
+  text-transform: uppercase;
+  font-family: var(--font-secondary);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 13.5px;
+  color: var(--accent-color);
+  font-size: 0.99rem;
+}
+
+.inputWrapper input {
+  width: 100%;
+  padding: 9px 10.8px 9px 34.2px;
+  font-size: 0.855rem;
+  border: 0.9px solid #e0e0e0;
+  border-radius: 3.6px;
+  background-color: var(--white);
+  transition: all 0.35s ease;
+  color: var(--text-color);
+  font-family: var(--font-secondary);
+}
+
+.inputWrapper input::placeholder {
+  color: #b0b0b0;
+  font-style: italic;
+}
+
+.inputWrapper input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2.7px rgba(192, 178, 131, 0.15);
+}
+
+/* Acciones del formulario */
+.formActions {
+  margin-top: 1.188rem;
+}
+
+.loginButton {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 3.6px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.855rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  letter-spacing: 1.08px;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-family: var(--font-secondary);
+}
+
+.loginButton:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-color));
+  transform: translateY(-1.8px);
+  box-shadow: 0 5.4px 13.5px rgba(192, 178, 131, 0.3);
+}
+
+.loginButton:active {
+  transform: translateY(0);
+}
+
+.loginButton:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Efecto de onda en el botón */
+.loginButton::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.loginButton:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(22.5, 22.5);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(36, 36);
+  }
+}
+
+/* Recordarme y Olvidó contraseña */
+.rememberForgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.648rem;
+  font-size: 0.738rem;
+}
+
+.rememberMe {
+  display: flex;
+  align-items: center;
+}
+
+.rememberMe input[type="checkbox"] {
+  margin-right: 7.2px;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+  width: 14.4px;
+  height: 14.4px;
+}
+
+.rememberMe label {
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.forgotPassword {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.3s ease;
+  position: relative;
+}
+
+.forgotPassword::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 0.9px;
+  bottom: -1.8px;
+  left: 0;
+  background-color: var(--accent-color);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.forgotPassword:hover {
+  color: var(--accent-dark);
+}
+
+.forgotPassword:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Mensaje de error */
+.errorMessage {
+  background-color: rgba(142, 68, 173, 0.08);
+  color: var(--error-color);
+  padding: 7.2px 9px;
+  border-radius: 3.6px;
+  font-size: 0.765rem;
+  margin-bottom: 0.81rem;
+  border-left: 2.7px solid var(--error-color);
+  display: flex;
+  align-items: center;
+}
+
+.errorMessage::before {
+  content: '!';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21.6px;
+  height: 21.6px;
+  background-color: var(--error-color);
+  color: white;
+  border-radius: 50%;
+  margin-right: 9px;
+  font-weight: bold;
+}
+
+.errorHelp {
+  font-size: 0.72rem;
+  margin-top: 5.4px;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Footer */
+.loginFooter {
+  margin-top: 1.35rem;
+  text-align: center;
+  font-size: 0.738rem;
+  color: var(--text-light);
+  border-top: 0.9px solid #eee;
+  padding-top: 0.972rem;
+}
+
+.support {
+  margin-top: 0.324rem;
+  font-style: italic;
+}
+
+.support a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.support a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 0.9px;
+  bottom: -0.9px;
+  left: 0;
+  background-color: var(--accent-color);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.support a:hover {
+  color: var(--accent-dark);
+}
+
+.support a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(13.5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .loginBox {
+    width: 92%;
+    padding: 1.08rem;
+    margin: 0 7.2px;
+  }
+  
+  .loginTitle {
+    font-size: 1.62rem;
+  }
+  
+  .logoIcon {
+    font-size: 1.71rem;
+  }
+  
+  .rememberForgot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6.3px;
+  }
+}
+
+/* Mejora de accesibilidad - Alto contraste */
+@media (prefers-contrast: high) {
+  .loginOverlay::before {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  
+  .inputWrapper input {
+    border: 1.8px solid #000000;
+  }
+  
+  .loginButton {
+    background: var(--accent-dark);
+  }
+}
+
+/* Mejora para modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .loginBox {
+    background-color: rgba(30, 39, 46, 0.95);
+    border: 0.9px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .loginTitle {
+    color: #f5f5f5;
+  }
+  
+  .formGroup label {
+    color: #e0e0e0;
+  }
+  
+  .inputWrapper input {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: #3a4750;
+    color: #f5f5f5;
+  }
+  
+  .inputWrapper input::placeholder {
+    color: #8d8d8d;
+  }
+  
+  .rememberMe label {
+    color: #cccccc;
+  }
+  
+  .forgotPassword {
+    color: var(--accent-light);
+  }
+  
+  .loginFooter {
+    color: #cccccc;
+    border-top: 0.9px solid #3a4750;
+  }
+}
+/* Icono de mostrar/ocultar contraseña */
+.passwordToggle {
+  position: absolute;
+  right: 13.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+  padding: 4.5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.passwordToggle:hover {
+  color: var(--accent-color);
+  background-color: rgba(192, 178, 131, 0.1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.passwordToggle:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Ajuste para el input cuando tiene el icono del ojo */
+.inputWrapper.hasToggle input {
+  padding-right: 40.5px;
+}
+
+/* Estados del icono según visibilidad */
+.passwordToggle.visible {
+  color: var(--accent-color);
+}
+
+.passwordToggle.hidden {
+  color: var(--text-light);
+}
+
+/* Animación suave para el cambio de icono */
+.passwordToggle svg {
+  transition: all 0.25s ease;
+}
+
+/* Efecto de pulso al hacer clic */
+.passwordToggle:active svg {
+  animation: pulse 0.2s ease;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .passwordToggle {
+    font-size: 1.17rem;
+    padding: 5.4px;
+    right: 10.8px;
+  }
+  
+  .inputWrapper.hasToggle input {
+    padding-right: 36px;
+  }
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .passwordToggle {
+    color: #8d8d8d;
+  }
+  
+  .passwordToggle:hover {
+    color: var(--accent-light);
+    background-color: rgba(192, 178, 131, 0.15);
+  }
+  
+  .passwordToggle.visible {
+    color: var(--accent-light);
+  }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .passwordToggle {
+    color: #000000;
+    border: 1px solid #000000;
+  }
+  
+  .passwordToggle:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+  }
+}

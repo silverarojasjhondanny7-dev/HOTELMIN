@@ -1,0 +1,414 @@
+/* Layout principal */
+  .container {
+  width: calc(100% - var(--sidebar-width));
+  height: calc(100% - var(--topbar-height));
+  margin-top: var(--topbar-height);
+  margin-left: var(--sidebar-width);
+  padding: 1.08rem;
+  transition: all var(--transition-speed) ease;
+  }
+  
+  /* Elementos de cabecera */
+  .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.08rem;
+  padding-bottom: 0.54rem;
+  border-bottom: 2.7px solid #2c82f3;
+  }
+  
+  .title {
+  color: var(--light-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  }
+  
+  .addButton, .formActions button[type="submit"] {
+  background-color: var(--light-primary);
+  color: var(--elegant-text-light);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  }
+  
+  .addButton {
+  padding: 0.432rem 0.72rem;
+  font-size: 0.81rem;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  box-shadow: var(--light-shadow);
+  }
+  
+  .addButton:hover, .formActions button[type="submit"]:hover {
+  background-color: var(--light-primary-hover);
+  }
+  
+  /* Estilos de tabla */
+  .table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 0.72rem;
+  box-shadow: var(--light-shadow);
+  border-radius: 5.76px;
+  overflow: hidden;
+  }
+  
+  .tableHeader {
+  background-color: var(--table-header-bg);
+  }
+  
+  .tableHeader th {
+  padding: 0.5rem;
+  text-align: left;
+  color: var(--table-header-text);
+  font-size: 0.765rem;
+  font-weight: 600;
+  }
+  
+  .tableRow td {
+  padding: 0.5rem;
+  border-bottom: 0.9px solid var(--light-border);
+  color: var(--light-text);
+  font-size: 0.81rem;
+  }
+  
+  .tableRow:hover {
+  background-color: transparent;
+  }
+  
+  .tableRow:last-child td {
+  border-bottom: none;
+  }
+  
+  /* Etiquetas de estado */
+  .statusTag {
+  display: inline-block;
+  padding: 0.18rem 0.54rem;
+  border-radius: 14.4px;
+  font-size: 0.675rem;
+  font-weight: 500;
+  }
+  
+  .active {
+  background-color: var(--status-available-bg);
+  color: var(--status-active);
+  }
+  
+  .inactive {
+  background-color: var(--status-occupied-bg);
+  color: var(--status-inactive);
+  }
+  
+  /* Botones de acción */
+  .actionButtons {
+  display: flex;
+  gap: 0.36rem;
+  }
+  
+  .editButton, .toggleButton {
+  width: 23.04px;
+  height: 23.04px;
+  border-radius: 4.32px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  }
+  
+  .editButton {
+  background-color: rgba(234, 88, 12, 0.15);
+  color: var(--btn-edit-bg);
+  }
+  
+  .editButton:hover {
+  background-color: rgba(234, 88, 12, 0.3);
+  color: var(--btn-edit-hover);
+  }
+  
+  .toggleButton {
+  background-color: var(--status-occupied-bg);
+  color: var(--btn-toggle-active-bg);
+  }
+  
+  .toggleButton:hover {
+  background-color: rgba(245, 101, 101, 0.3);
+  color: var(--btn-toggle-active-hover);
+  }
+  
+  .toggleButton[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  }
+  
+  /* Estilos de formulario */
+  .form {
+  padding: 0.9rem;
+  }
+  
+  .formRow {
+  display: flex;
+  gap: 0.72rem;
+  margin-bottom: 0.54rem;
+  }
+  
+  .formGroup {
+  margin-bottom: 0.54rem;
+  position: relative;
+  flex: 1;
+  }
+  
+  .formGroup label {
+  display: block;
+  margin-bottom: 0.18rem;
+  font-size: 0.765rem;
+  color: var(--light-text);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  }
+  
+  .formGroup label svg {
+  margin-right: 0.18rem;
+  color: var(--table-header-bg);
+  }
+  
+  .formGroup input, .formGroup select {
+  width: 100%;
+  padding: 0.36rem 0.36rem 0.36rem 1.44rem;
+  border: 1px solid var(--light-border);
+  border-radius: 4.32px;
+  font-size: 0.765rem;
+  color: var(--light-text);
+  transition: border-color 0.2s;
+  background-color: var(--light-bg);
+  }
+  
+  .formGroup input:focus, .formGroup select:focus {
+  outline: none;
+  border-color: var(--light-primary);
+  box-shadow: 0 0 0 1.44px rgba(12, 74, 110, 0.2);
+  }
+  
+  .formGroup .inputIcon {
+  position: absolute;
+  left: 5.76px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 9px;
+  color: var(--light-text-secondary);
+  font-size: 0.765rem;
+  }
+  
+  .formGroup:has(input[type="password"]) .inputIcon {
+  margin-top: -4.5px;
+  }
+  .formGroup input[type="password"] ~ .inputIcon {
+  margin-top: -4.5px;
+  }
+  
+  .passwordHint {
+  font-size: 0.63rem;
+  color: var(--light-text-secondary);
+  margin-top: 0.108rem;
+  }
+  
+  .formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.72rem;
+  margin-top: 0.9rem;
+  }
+  
+  .formActions button {
+  padding: 0.36rem 0.72rem;
+  border-radius: 4.32px;
+  font-size: 0.765rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  }
+  
+  .formActions button[type="button"] {
+  background-color: var(--cancel-button-bg);
+  border: none;
+  color: var(--elegant-text-light);
+  }
+  
+  .formActions button[type="button"]:hover {
+  background-color: var(--cancel-button-hover);
+  }
+  
+  .formActions button[type="submit"] {
+  background-color: var(--confirm-button-bg);
+  border: none;
+  color: var(--elegant-text-light);
+  }
+  
+  .formActions button[type="submit"]:hover {
+  background-color: var(--confirm-button-hover);
+  }
+  
+  /* Botón cambiar contraseña */
+  .changePasswordButton {
+  background: transparent;
+  border: none;
+  color: var(--table-header-bg);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.765rem;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin-bottom: 0.54rem;
+  }
+  
+  /* Estilos de modal */
+  .modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  }
+  
+  .modal {
+  background-color: var(--light-bg);
+  border-radius: 7.2px;
+  box-shadow: var(--light-shadow);
+  width: 450px; /* Igual que en checkOut */
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.27s ease-out;
+  }
+  
+  .modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem;
+  border-bottom: 2.7px solid var(--table-header-bg);
+  background-color: var(--dashboard-table-header-bg);
+  }
+  
+  .modalHeader h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--light-text);
+  font-weight: 600;
+  }
+  
+  .modalHeader button {
+  background: var(--cancel-button-bg);
+  border: none;
+  color: var(--elegant-text-light);
+  width: 21.6px;
+  height: 21.6px;
+  border-radius: 3.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s;
+  }
+  
+  .modalHeader button:hover {
+  background-color: var(--cancel-button-hover);
+  }
+  
+  /* Mensajes de estado */
+  .successMessage, .errorMessage {
+  border-radius: 3.6px;
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.81rem;
+  animation: fadeIn 0.27s ease-in-out;
+  }
+  
+  .successMessage {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 0.9px solid var(--success-border);
+  }
+  
+  .errorMessage {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 0.9px solid var(--error-border);
+  }
+  
+  .successMessage svg, .errorMessage svg {
+  margin-right: 0.45rem;
+  }
+  
+  /* Animaciones */
+  @keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-7.2px); }
+  to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+  .container {
+      width: calc(100% - var(--sidebar-collapsed-width));
+      margin-left: var(--sidebar-collapsed-width);
+  }
+  }
+  
+  @media (max-width: 768px) {
+  .container {
+      width: 100%;
+      margin-left: 0;
+      padding: 0.72rem;
+      padding-top: 2.88rem;
+  }
+  .table { 
+      display: block; 
+      overflow-x: auto;
+      font-size: 0.765rem;
+  }
+  .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.72rem;
+  }
+  .formRow {
+      flex-direction: column;
+      gap: 0.45rem;
+  }
+  }
+  
+  @media (max-width: 576px) {
+  .modal { width: 95%; }
+  .form, .modalHeader, .modalFooter { padding: 0.72rem; }
+  .actionButtons {
+      flex-direction: column;
+      gap: 0.252rem;
+  }
+  .editButton, .toggleButton {
+      width: 20.16px;
+      height: 20.16px;
+  }
+  }

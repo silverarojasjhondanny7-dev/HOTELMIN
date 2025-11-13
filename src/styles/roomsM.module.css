@@ -1,0 +1,192 @@
+.modalOverlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: rgba(0, 0, 0, 0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1100;
+backdrop-filter: blur(1.8px);
+animation: fadeIn 0.225s ease;
+}
+
+.modal {
+background-color: var(--light-bg);
+border-radius: 5.76px;
+box-shadow: var(--light-shadow);
+width: 360px;
+max-width: 95%;
+max-height: 90vh;
+overflow-y: auto;
+}
+
+.modalHeader {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.54rem 0.9rem;
+border-bottom: 3px solid #2c82f3;
+background-color: #f8f9fa;
+}
+
+.modalHeader h2 {
+margin: 0;
+font-size: 1.125rem;
+color: var(--light-text);
+font-weight: 600;
+}
+
+.closeButton {
+background: #6c757d;
+border: none;
+color: white;
+width: 20.16px;
+height: 20.16px;
+border-radius: 2.88px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.2s;
+}
+
+.closeButton:hover {
+background-color: #5a6268;
+}
+
+/* Formulario del modal */
+.form {
+padding: 0.9rem 0;
+}
+
+.formGroup {
+margin-bottom: 0.9rem;
+padding: 0 0.9rem;
+}
+
+.formGroup label {
+display: block;
+margin-bottom: 0.36rem;
+font-size: 0.765rem;
+color: var(--light-text);
+font-weight: 500;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+width: 100%;
+padding: 0.54rem;
+border: 1px solid var(--light-border);
+border-radius: 4.32px;
+font-size: 0.81rem;
+color: var(--light-text);
+transition: border-color 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+outline: none;
+border-color: var(--light-primary);
+box-shadow: 0 0 0 1.44px rgba(44, 130, 243, 0.2);
+}
+
+.formGroup textarea {
+resize: vertical;
+min-height: 72px;
+}
+
+.formActions {
+display: flex;
+justify-content: flex-end;
+padding: 0.9rem;
+gap: 0.72rem;
+border-top: 1px solid var(--light-border);
+}
+
+.cancelButton, .submitButton {
+padding: 0.432rem 0.72rem;
+border-radius: 4.32px;
+font-size: 0.765rem;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+gap: 0.36rem;
+border: none;
+}
+
+.cancelButton {
+background-color: var(--btn-cancel-bg);
+color: white;
+}
+
+.cancelButton:hover {
+background-color: var(--btn-cancel-hover);
+}
+
+.submitButton {
+background-color: var(--btn-submit-bg);
+color: white;
+}
+
+.submitButton:hover {
+background-color: var(--btn-submit-hover);
+}
+
+.submitButton:disabled, .cancelButton:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* Estilos para los inputs con iconos */
+.inputWithIcon {
+position: relative;
+display: flex;
+align-items: center;
+}
+
+.inputWithIcon svg {
+position: absolute;
+left: 9px;
+color: var(--light-text-secondary);
+}
+
+/* Mensajes de error en el modal */
+.errorMessage {
+border-radius: 2.88px;
+padding: 8.64px 11.52px;
+margin-bottom: 14.4px;
+display: flex;
+align-items: center;
+font-size: 12.6px;
+font-weight: 500;
+box-shadow: 0 1.44px 2.88px rgba(0, 0, 0, 0.05);
+animation: fadeIn 0.3s ease-in-out;
+background-color: #fdecea;
+color: #d32f2f;
+border: 1px solid #f44336;
+}
+
+.errorMessage svg {
+margin-right: 7.2px;
+font-size: 14.4px;
+}
+
+/* Animaciones para el modal */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-7.2px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive para el modal */
+@media (max-width: 480px) {
+.modal {
+    width: 95%;
+}
+}

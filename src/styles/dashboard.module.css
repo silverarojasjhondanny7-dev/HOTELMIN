@@ -1,0 +1,709 @@
+/* Layout principal */
+.dashboardLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--light-bg);
+  font-family: var(--font-primary);
+  font-size: var(--font-base);
+}
+
+.dashboardContent {
+  flex: 1;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  height: calc(100% - var(--topbar-height));
+  margin-top: var(--topbar-height);
+  transition: margin-left var(--transition), width var(--transition);
+}
+
+.dashboardContainer {
+  padding: var(--dashboard-container-padding);
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--dashboard-header-margin);
+  padding-bottom: var(--dashboard-header-padding);
+  border-bottom: var(--dashboard-border-thick) solid #2c82f3;
+  position: relative;
+}
+
+.dashboardHeader .periodSelector {
+  margin-bottom: 0;
+  width: auto;
+  min-width: 360px;
+}
+
+.dashboardHeader .periodOptions {
+  justify-content: flex-end;
+}
+
+.dashboardTitle {
+  color: var(--light-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.headerIcon {
+  color: var(--light-primary);
+}
+
+/* Secciones del dashboard */
+.dashboardSection {
+  margin-bottom: var(--dashboard-section-margin);
+  animation: fadeIn var(--dashboard-fade-duration) ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-7.2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sectionTitle {
+  color: var(--light-text);
+  font-size: var(--section-title);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--light-border);
+  letter-spacing: -0.01em;
+}
+
+.sectionIcon {
+  margin-right: var(--space-2);
+  color: var(--light-primary);
+}
+
+/* Tarjetas de estadísticas - optimizadas */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(198px, 1fr));
+  gap: var(--dashboard-grid-gap);
+  margin-bottom: var(--space-4);
+}
+
+.statCard {
+  background-color: var(--dashboard-card-bg);
+  border-radius: var(--dashboard-border-radius);
+  box-shadow: var(--light-shadow);
+  padding: var(--chart-space-4);
+  transition: transform var(--dashboard-hover-duration), box-shadow var(--dashboard-hover-duration);
+  border: var(--dashboard-border-thin) solid var(--dashboard-card-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--dashboard-border-thick);
+  background: var(--dashboard-stat-gradient);
+  opacity: 0;
+  transition: opacity var(--dashboard-hover-duration);
+}
+
+.statCard:hover {
+  transform: var(--dashboard-card-hover-transform);
+  box-shadow: var(--dashboard-card-hover-shadow);
+}
+
+.statCard:hover::before {
+  opacity: 1;
+}
+
+.statContent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--chart-space-3);
+}
+
+.statIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--dashboard-stat-icon-size);
+  height: var(--dashboard-stat-icon-size);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.statIcon {
+  font-size: var(--font-xl);
+}
+
+.statInfo {
+  flex: 1;
+}
+
+.statTitle {
+  margin: 0 0 var(--chart-space-1) 0;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--light-text-secondary);
+}
+
+.statValue {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  margin-bottom: var(--chart-space-1);
+  line-height: 1.2;
+}
+
+.statSubtitle {
+  font-size: var(--font-xs);
+  color: var(--dashboard-guest-count-text);
+  margin: 0;
+}
+
+.statTrend {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  margin-top: var(--chart-space-2);
+  padding: var(--chart-space-1) var(--chart-space-2);
+  border-radius: var(--radius-full);
+}
+
+.trendIcon {
+  margin-right: var(--chart-space-1);
+}
+
+.positive {
+  color: var(--dashboard-trend-positive-text);
+  background-color: var(--dashboard-trend-positive-bg);
+}
+
+.negative {
+  color: var(--dashboard-trend-negative-text);
+  background-color: var(--dashboard-trend-negative-bg);
+}
+
+.down {
+  transform: rotate(180deg);
+}
+
+/* Tarjetas de gráficos - optimizadas */
+.chartsContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--dashboard-charts-gap);
+}
+
+.chartCard {
+  background-color: var(--dashboard-card-bg);
+  border-radius: var(--dashboard-border-radius);
+  box-shadow: var(--light-shadow);
+  padding: var(--chart-space-4);
+  height: 100%;
+  border: var(--dashboard-border-thin) solid var(--dashboard-card-border);
+  transition: transform var(--dashboard-hover-duration), box-shadow var(--dashboard-hover-duration);
+  position: relative;
+  overflow: hidden;
+}
+
+.chartCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dashboard-card-gradient);
+  pointer-events: none;
+}
+
+.chartCard:hover {
+  box-shadow: var(--dashboard-card-hover-shadow);
+  transform: var(--dashboard-table-hover-transform);
+}
+
+.chartCard.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--chart-space-3);
+  padding-bottom: var(--chart-space-3);
+  border-bottom: var(--dashboard-border-thin) solid var(--light-border);
+}
+
+.chartIcon {
+  margin-right: var(--chart-space-2);
+  color: var(--light-primary);
+}
+
+.chartHeader h2 {
+  margin: 0;
+  font-size: var(--card-title);
+  font-weight: 600;
+  color: var(--light-text);
+  letter-spacing: -0.01em;
+}
+
+.chartWrapper {
+  height: var(--dashboard-chart-height);
+  position: relative;
+}
+
+/* Estado de habitaciones - AJUSTADO para tarjetas más estrechas y gráfico más ancho */
+.roomStatusSummary {
+  display: grid;
+  grid-template-columns: var(--dashboard-room-status-width) 1fr;
+  gap: var(--dashboard-charts-gap);
+}
+
+.statusCards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--chart-space-3);
+  max-width: var(--dashboard-room-status-width);
+}
+
+/* Hacemos las tarjetas de estado más compactas */
+.statusCards .statCard {
+  padding: var(--chart-space-3);
+}
+
+.statusCards .statCard .statContent {
+  gap: var(--chart-space-2);
+}
+
+.statusCards .statCard .statIconWrapper {
+  width: var(--dashboard-compact-icon-size);
+  height: var(--dashboard-compact-icon-size);
+}
+
+.statusCards .statCard .statIcon {
+  font-size: var(--font-lg);
+}
+
+.statusCards .statCard .statValue {
+  font-size: var(--font-lg);
+}
+
+.roomTypeOccupancy {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: var(--dashboard-room-status-min-height);
+}
+
+/* Tablas - optimizadas */
+.tableResponsive {
+  overflow-x: auto;
+  border-radius: var(--dashboard-border-radius);
+  box-shadow: var(--light-shadow);
+  background-color: var(--dashboard-card-bg);
+  border: var(--dashboard-border-thin) solid var(--dashboard-card-border);
+  transition: transform var(--dashboard-hover-duration), box-shadow var(--dashboard-hover-duration);
+  -webkit-overflow-scrolling: touch;
+}
+
+.tableResponsive:hover {
+  box-shadow: var(--dashboard-card-hover-shadow);
+  transform: var(--dashboard-table-hover-transform);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-sm);
+}
+
+.dataTable thead th {
+  background-color: var(--dashboard-table-header-bg);
+  color: var(--dashboard-table-header-text);
+  padding: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  font-size: var(--subtitle);
+}
+
+.dataTable th:first-child {
+  border-top-left-radius: var(--dashboard-border-radius);
+}
+
+.dataTable th:last-child {
+  border-top-right-radius: var(--dashboard-border-radius);
+}
+
+.dataTable tbody tr {
+  border-bottom: var(--dashboard-border-thin) solid var(--light-border);
+  transition: background-color var(--dashboard-hover-duration);
+}
+
+.dataTable tbody tr:hover {
+  background-color: var(--dashboard-table-row-hover);
+}
+
+.dataTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.dataTable td {
+  padding: 0.5rem;
+  vertical-align: middle;
+}
+
+.moneyCell {
+  font-weight: 600;
+  color: var(--dashboard-money-text);
+}
+
+.guestInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--chart-space-2);
+}
+
+.guestCount {
+  font-size: var(--font-xs);
+  color: var(--dashboard-guest-count-text);
+  background-color: var(--dashboard-guest-count-bg);
+  padding: var(--chart-space-1) var(--chart-space-2);
+  border-radius: var(--radius);
+}
+
+/* Detalle de análisis - optimizado */
+.detailedAnalysis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--dashboard-charts-gap);
+}
+
+.analysisTable {
+  background-color: var(--dashboard-card-bg);
+  border-radius: var(--dashboard-border-radius);
+  box-shadow: var(--light-shadow);
+  padding: var(--chart-space-4);
+  border: var(--dashboard-border-thin) solid var(--dashboard-card-border);
+  transition: transform var(--dashboard-hover-duration), box-shadow var(--dashboard-hover-duration);
+  position: relative;
+  overflow: hidden;
+}
+
+.analysisTable::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dashboard-analysis-gradient);
+  pointer-events: none;
+}
+
+.analysisTable:hover {
+  box-shadow: var(--dashboard-card-hover-shadow);
+  transform: var(--dashboard-table-hover-transform);
+}
+
+.analysisTable h3 {
+  margin-top: 0;
+  font-size: var(--card-title);
+  font-weight: 600;
+  color: var(--light-text);
+  margin-bottom: var(--chart-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--chart-space-2);
+  letter-spacing: -0.01em;
+}
+
+.tableIcon {
+  color: var(--light-primary);
+}
+
+/* Estados de habitación - optimizados */
+.roomStatus {
+  padding: var(--chart-space-1) var(--chart-space-2);
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: var(--font-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chart-space-1);
+}
+
+.available {
+  background-color: var(--dashboard-status-available-bg);
+  color: var(--dashboard-status-available-text);
+}
+
+.occupied {
+  background-color: var(--dashboard-status-occupied-bg);
+  color: var(--dashboard-status-occupied-text);
+}
+
+.maintenance {
+  background-color: var(--dashboard-status-maintenance-bg);
+  color: var(--dashboard-status-maintenance-text);
+}
+
+/* Mensajes de estado - optimizados */
+.successMessage, .errorMessage {
+  border-radius: var(--dashboard-border-radius-small);
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.81rem;
+  animation: fadeIn var(--dashboard-fade-duration) ease-in-out;
+}
+
+.successMessage {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: var(--dashboard-border-thin) solid var(--success-border);
+}
+
+.errorMessage, .errorAlert {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: var(--dashboard-border-thin) solid var(--error-border);
+}
+
+.errorAlert {
+  display: flex;
+  align-items: center;
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border-radius: var(--dashboard-border-radius-small);
+  font-size: 0.81rem;
+}
+
+.errorIcon {
+  margin-right: var(--chart-space-3);
+  font-size: var(--font-lg);
+}
+
+/* Mensaje de sin datos - optimizado */
+.noData {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  text-align: center;
+  background-color: var(--dashboard-no-data-bg);
+  border-radius: var(--dashboard-border-radius);
+  border: var(--dashboard-border-thin) dashed var(--dashboard-no-data-border);
+  font-size: var(--font-sm);
+  color: var(--dashboard-no-data-text);
+}
+
+.noDataIcon {
+  font-size: var(--font-xl);
+  color: var(--dashboard-no-data-text);
+  margin-bottom: var(--space-3);
+}
+
+/* Loading spinner - optimizado */
+.loading, .loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  color: var(--light-text-secondary);
+  font-size: 0.81rem;
+}
+
+.loadingContainer {
+  height: 90vh;
+}
+
+.loader {
+  width: 34.2px;
+  height: 34.2px;
+  border: var(--dashboard-border-thick) solid var(--dashboard-loader-bg);
+  border-radius: 50%;
+  border-top-color: var(--dashboard-loader-color);
+  animation: spin var(--dashboard-spin-duration) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Media queries - mejoradas para mejor responsividad */
+@media (max-width: 1400px) {
+  .chartsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .roomStatusSummary {
+    grid-template-columns: 1fr;
+    gap: var(--chart-space-4);
+  }
+  
+  .statusCards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--chart-space-3);
+    max-width: none;
+  }
+  
+  .roomTypeOccupancy {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .chartsContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboardContent {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+  }
+  
+  .dashboardContainer {
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .chartWrapper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardContent {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 2.88rem;
+  }
+  
+  .dashboardContainer {
+    padding: 0.72rem;
+  }
+  
+  .dashboardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.72rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .chartWrapper {
+    height: var(--dashboard-chart-height-mobile);
+  }
+  
+  .statusCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboardHeader {
+    margin-bottom: 0.72rem;
+  }
+  
+  .dataTable thead th, 
+  .dataTable tbody td {
+    padding: 0.432rem 0.54rem;
+    font-size: 0.765rem;
+  }
+  
+  .chartWrapper {
+    height: var(--dashboard-chart-height-small);
+  }
+  
+  .periodOptions {
+    justify-content: center;
+  }
+  
+  .periodButton {
+    flex: 1;
+    min-width: 3.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .statCard {
+    padding: var(--chart-space-3);
+  }
+  
+  .periodOptions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .periodButton {
+    width: 100%;
+    text-align: center;
+    padding: var(--chart-space-3);
+  }
+  
+  .chartWrapper {
+    height: var(--dashboard-chart-height-mobile);
+  }
+}
+
+@media (max-width: 480px) {
+  .statCard,
+  .chartCard,
+  .tableResponsive,
+  .periodSelector,
+  .analysisTable {
+    margin-bottom: var(--space-3);
+  }
+  
+  .chartWrapper {
+    height: var(--dashboard-chart-height-xs);
+  }
+  
+  .dashboardTitle {
+    font-size: 1.215rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .dashboardContainer {
+    padding: 0.54rem;
+  }
+  
+  .statValue {
+    font-size: var(--font-lg);
+  }
+  
+  .chartWrapper {
+    height: var(--dashboard-chart-height-min);
+  }
+}

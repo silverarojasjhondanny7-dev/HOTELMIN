@@ -1,0 +1,1032 @@
+/* VerReservas.module.css - Versión unificada con employees.module.css */
+
+/* Layout principal */
+.container {
+  width: calc(100% - var(--sidebar-width));
+  height: calc(100% - var(--topbar-height));
+  margin-top: var(--topbar-height);
+  margin-left: var(--sidebar-width);
+  padding: 1.08rem;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Elementos de cabecera */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.08rem;
+  padding-bottom: 0.54rem;
+  border-bottom: 2.7px solid #2c82f3;
+}
+
+.title {
+  color: var(--light-text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Contenedor de estadísticas */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.72rem;
+  margin-bottom: 1.08rem;
+}
+
+.statCard {
+  background-color: var(--dashboard-card-bg);
+  border-radius: 5.76px;
+  padding: 0.54rem;
+  box-shadow: var(--light-shadow);
+  border: 0.9px solid var(--dashboard-card-border);
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.statNumber {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--light-primary);
+  margin-bottom: 0.18rem;
+}
+
+.statLabel {
+  font-size: 0.765rem;
+  color: var(--light-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  font-weight: 500;
+}
+
+.statLabel svg {
+  color: var(--table-header-bg);
+  width: 14.4px;
+  height: 14.4px;
+}
+
+/* Contenedor de tabla */
+.tableContainer {
+  overflow-x: auto;
+  border-radius: 5.76px;
+  box-shadow: var(--light-shadow);
+  background-color: var(--dashboard-card-bg);
+  border: 0.9px solid var(--dashboard-card-border);
+}
+
+/* Estilos de tabla */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 0.72rem;
+  border-radius: 5.76px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: var(--table-header-bg);
+}
+
+.table th {
+  padding: 0.5rem;
+  text-align: left;
+  color: var(--table-header-text);
+  font-size: 0.765rem;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+}
+
+.table th:first-child {
+  padding-left: 0.72rem;
+}
+
+.table th:last-child {
+  padding-right: 0.72rem;
+}
+
+.table td {
+  padding: 0.5rem;
+  border-bottom: 0.9px solid var(--light-border);
+  color: var(--light-text);
+  font-size: 0.81rem;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.table td:first-child {
+  padding-left: 0.72rem;
+}
+
+.table td:last-child {
+  padding-right: 0.72rem;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--dashboard-table-row-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Información de huésped */
+.guestInfo {
+  min-width: 140px;
+  max-width: 210px;
+}
+
+.guestInfo div:first-child {
+  font-weight: 500;
+  margin-bottom: 0.108rem;
+  color: var(--light-text);
+}
+
+.guestDoc {
+  font-size: 0.72rem;
+  color: var(--light-text-secondary);
+}
+
+/* Información de contacto */
+.contactInfo {
+  min-width: 160px;
+  max-width: 200px;
+}
+
+.contactInfo div {
+  display: flex;
+  align-items: center;
+  gap: 0.18rem;
+  margin-bottom: 0.108rem;
+  font-size: 0.72rem;
+}
+
+.contactInfo div:last-child {
+  margin-bottom: 0;
+}
+
+.contactInfo svg {
+  color: var(--table-header-bg);
+  width: 12.6px;
+  height: 12.6px;
+  flex-shrink: 0;
+}
+
+/* Información de fechas */
+.dateInfo {
+  min-width: 120px;
+  max-width: 150px;
+}
+
+.dateInfo div {
+  margin-bottom: 0.108rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.dateInfo div:last-child {
+  margin-bottom: 0;
+}
+
+/* Estados de reserva */
+.status, .statusBadge {
+  display: inline-block;
+  padding: 0.108rem 0.324rem;
+  border-radius: 14.4px;
+  font-size: 0.675rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 80px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.statusReserved {
+  background-color: var(--dashboard-status-maintenance-bg);
+  color: var(--dashboard-status-maintenance-text);
+}
+
+.statusActive {
+  background-color: var(--dashboard-status-available-bg);
+  color: var(--dashboard-status-available-text);
+}
+
+.statusFinished {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.statusCancelled {
+  background-color: var(--dashboard-status-occupied-bg);
+  color: var(--dashboard-status-occupied-text);
+}
+
+/* Botones de acción */
+.actionButtons {
+  display: flex;
+  gap: 0.18rem;
+  justify-content: center;
+  min-width: 80px;
+}
+
+.actionButton {
+  width: 23.04px;
+  height: 23.04px;
+  border-radius: 4.32px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.viewButton {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.viewButton:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #2563eb;
+}
+
+.editButton {
+  background-color: rgba(234, 88, 12, 0.1);
+  color: var(--btn-edit-bg);
+}
+
+.editButton:hover {
+  background-color: rgba(234, 88, 12, 0.2);
+  color: var(--btn-edit-hover);
+}
+
+/* ====================== */
+/* ESTILOS DE MODAL ACTUALIZADOS */
+/* ====================== */
+
+/* Modal principal */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.modalContent {
+  background-color: var(--light-bg);
+  border-radius: 7.2px;
+  box-shadow: var(--light-shadow);
+  width: 80%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.27s ease-out;
+  /* Estilos para scroll muy delgado */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+}
+
+/* Webkit scrollbar para el modal principal - muy delgado */
+.modalContent::-webkit-scrollbar {
+  width: 4px;
+}
+
+.modalContent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modalContent::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.modalContent::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem;
+  border-bottom: 2.7px solid var(--table-header-bg);
+  background-color: var(--dashboard-table-header-bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--light-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.modalHeader h2 svg {
+  color: var(--table-header-bg);
+}
+
+.closeButton {
+  background: var(--cancel-button-bg);
+  border: none;
+  color: var(--elegant-text-light);
+  width: 21.6px;
+  height: 21.6px;
+  border-radius: 3.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+
+.closeButton:hover {
+  background-color: var(--cancel-button-hover);
+}
+
+/* Cuerpo del modal */
+.modalBody {
+  padding: 0.9rem;
+}
+
+/* Secciones de detalles */
+.detailsSection {
+  margin-bottom: 1.35rem;
+  background-color: var(--light-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 5.76px;
+  overflow: hidden;
+}
+
+.detailsSection:last-child {
+  margin-bottom: 0;
+}
+
+.detailsSection h3 {
+  margin: 0;
+  padding: 0.72rem 0.9rem;
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.detailsSection h3 svg {
+  color: var(--elegant-text-light);
+}
+
+/* Grid de detalles */
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.72rem;
+  padding: 0.9rem;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.detailItem strong {
+  font-size: 0.675rem;
+  color: var(--light-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.018rem;
+}
+
+.detailItem span {
+  font-size: 0.81rem;
+  color: var(--light-text);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.detailItem span svg {
+  color: var(--table-header-bg);
+  font-size: 0.765rem;
+}
+
+/* Párrafo de observaciones */
+.detailsSection p {
+  margin: 0;
+  padding: 0.72rem 0.9rem;
+  background: linear-gradient(135deg, rgba(44, 130, 243, 0.05) 0%, rgba(44, 130, 243, 0.02) 100%);
+  color: var(--light-text);
+  font-size: 0.81rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Estados de carga y error */
+.loadingContainer, .loadingSpinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.08rem;
+  color: var(--light-text-secondary);
+  font-size: 0.81rem;
+}
+
+.loadingSpinner {
+  margin: 0.72rem 0;
+}
+
+.loadingContainer svg, .loadingSpinner svg {
+  font-size: 1.35rem;
+  margin-bottom: 0.54rem;
+  color: var(--light-primary);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.errorMessage {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 0.9px solid var(--error-border);
+  border-radius: 4.32px;
+  padding: 0.54rem 0.675rem;
+  margin-bottom: 0.675rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.81rem;
+  animation: fadeIn 0.27s ease-in-out;
+}
+
+.errorMessage svg {
+  margin-right: 0.324rem;
+  flex-shrink: 0;
+}
+
+.noDataMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.08rem;
+  color: var(--light-text-secondary);
+  font-size: 0.9rem;
+}
+
+.noDataMessage svg {
+  font-size: 2.7rem;
+  margin-bottom: 0.675rem;
+  color: var(--light-primary);
+  opacity: 0.3;
+}
+
+/* ====================== */
+/* ESTILOS PARA SISTEMA DE CHECK-IN */
+/* ====================== */
+
+/* Contenedor de búsqueda */
+.searchContainer {
+  background-color: var(--dashboard-card-bg);
+  border: 1px solid var(--dashboard-card-border);
+  border-radius: 5.76px;
+  padding: 0.9rem;
+  margin-bottom: 1.08rem;
+  box-shadow: var(--light-shadow);
+}
+
+.searchContainer h2 {
+  margin: 0 0 0.72rem 0;
+  font-size: 1.125rem;
+  color: var(--light-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.searchContainer h2 svg {
+  color: var(--table-header-bg);
+}
+
+/* Caja de búsqueda */
+.searchBox {
+  display: flex;
+  gap: 0.54rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.54rem 0.72rem;
+  border: 1px solid var(--light-border);
+  border-radius: 4.32px;
+  font-size: 0.81rem;
+  background-color: var(--light-bg);
+  color: var(--light-text);
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--light-primary);
+  box-shadow: 0 0 0 2px rgba(44, 130, 243, 0.1);
+}
+
+.searchInput::placeholder {
+  color: var(--light-text-secondary);
+}
+
+.searchButton {
+  background-color: var(--light-primary);
+  color: var(--elegant-text-light);
+  border: none;
+  padding: 0.54rem 0.9rem;
+  border-radius: 4.32px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+}
+
+.searchButton:hover:not(:disabled) {
+  background-color: #1e6bb8;
+  transform: translateY(-1px);
+}
+
+.searchButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.clearButton {
+  background-color: var(--cancel-button-bg);
+  color: var(--elegant-text-light);
+  border: none;
+  padding: 0.54rem 0.72rem;
+  border-radius: 4.32px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+}
+
+.clearButton:hover {
+  background-color: var(--cancel-button-hover);
+}
+
+/* Resultados de búsqueda */
+.searchResults {
+  background-color: var(--dashboard-card-bg);
+  border: 1px solid var(--dashboard-card-border);
+  border-radius: 5.76px;
+  padding: 0.9rem;
+  margin-bottom: 1.08rem;
+  box-shadow: var(--light-shadow);
+  animation: fadeIn 0.27s ease-in-out;
+}
+
+.searchResults h3 {
+  margin: 0 0 0.72rem 0;
+  font-size: 1.08rem;
+  color: var(--light-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.searchResults h3 svg {
+  color: var(--table-header-bg);
+}
+
+/* Botón de check-in */
+.checkInButton {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: none;
+  padding: 0.36rem 0.54rem;
+  border-radius: 4.32px;
+  font-size: 0.765rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.27rem;
+  white-space: nowrap;
+}
+
+.checkInButton:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+/* Montos pendientes y pagados */
+.pendingAmount {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.paidAmount {
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+/* Sección de todas las reservas */
+.allReservasSection {
+  background-color: var(--dashboard-card-bg);
+  border: 1px solid var(--dashboard-card-border);
+  border-radius: 5.76px;
+  padding: 0.9rem;
+  box-shadow: var(--light-shadow);
+}
+
+.allReservasSection h2 {
+  margin: 0 0 0.72rem 0;
+  font-size: 1.125rem;
+  color: var(--light-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.allReservasSection h2 svg {
+  color: var(--table-header-bg);
+}
+
+/* ====================== */
+/* ESTILOS PARA MODAL DE CHECK-IN */
+/* ====================== */
+
+/* Información de check-in */
+.checkInInfo {
+  background-color: rgba(44, 130, 243, 0.05);
+  border: 1px solid rgba(44, 130, 243, 0.1);
+  border-radius: 5.76px;
+  padding: 0.9rem;
+  margin-bottom: 1.08rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.54rem;
+}
+
+.checkInInfo div {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.81rem;
+  color: var(--light-text);
+}
+
+.checkInInfo strong {
+  color: var(--light-text-secondary);
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.checkInInfo svg {
+  color: var(--table-header-bg);
+  font-size: 0.765rem;
+}
+
+/* Sección de pagos */
+.paymentSection {
+  background-color: var(--light-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 5.76px;
+  padding: 0.9rem;
+  margin-bottom: 1.08rem;
+}
+
+.paymentSection h3 {
+  margin: 0 0 0.72rem 0;
+  font-size: 1.08rem;
+  color: var(--light-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.paymentSection h3 svg {
+  color: var(--table-header-bg);
+}
+
+.paymentInput {
+  margin-bottom: 0.54rem;
+}
+
+.paymentInput label {
+  display: block;
+  margin-bottom: 0.36rem;
+  font-size: 0.81rem;
+  color: var(--light-text-secondary);
+  font-weight: 500;
+}
+
+.paymentInputField {
+  width: 100%;
+  padding: 0.54rem 0.72rem;
+  border: 1px solid var(--light-border);
+  border-radius: 4.32px;
+  font-size: 0.9rem;
+  background-color: var(--light-bg);
+  color: var(--light-text);
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.paymentInputField:focus {
+  outline: none;
+  border-color: var(--light-primary);
+  box-shadow: 0 0 0 2px rgba(44, 130, 243, 0.1);
+}
+
+.paymentNote {
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.765rem;
+  color: var(--light-text-secondary);
+  font-style: italic;
+}
+
+.paymentNote svg {
+  color: var(--table-header-bg);
+  font-size: 0.72rem;
+}
+
+/* Acciones del modal */
+.modalActions {
+  display: flex;
+  gap: 0.54rem;
+  justify-content: flex-end;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--light-border);
+}
+
+.confirmButton {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: none;
+  padding: 0.54rem 0.9rem;
+  border-radius: 4.32px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+}
+
+.confirmButton:hover:not(:disabled) {
+  background-color: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.confirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cancelButton {
+  background-color: var(--cancel-button-bg);
+  color: var(--elegant-text-light);
+  border: none;
+  padding: 0.54rem 0.9rem;
+  border-radius: 4.32px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+}
+
+.cancelButton:hover {
+  background-color: var(--cancel-button-hover);
+}
+
+/* ====================== */
+/* RESPONSIVE PARA CHECK-IN */
+/* ====================== */
+
+@media (max-width: 768px) {
+  .searchBox {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .searchInput {
+    min-width: auto;
+  }
+  
+  .searchButton,
+  .clearButton {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .checkInInfo {
+    padding: 0.72rem;
+    gap: 0.45rem;
+  }
+  
+  .checkInInfo div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+  }
+  
+  .checkInInfo strong {
+    min-width: auto;
+    font-size: 0.765rem;
+  }
+  
+  .modalActions {
+    flex-direction: column;
+    gap: 0.36rem;
+  }
+  
+  .confirmButton,
+  .cancelButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .searchContainer,
+  .searchResults,
+  .allReservasSection {
+    margin: 0 calc(-1 * 0.72rem);
+    border-radius: 0;
+  }
+  
+  .paymentSection {
+    margin: 0 calc(-1 * 0.9rem) 1.08rem;
+    border-radius: 0;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-7.2px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes modalFadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-18px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin-left: 0;
+    padding: 0.72rem;
+    padding-top: 2.88rem;
+  }
+  
+  .table { 
+    display: block; 
+    overflow-x: auto;
+    font-size: 0.765rem;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.72rem;
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.324rem;
+  }
+  
+  /* Responsive para modal */
+  .modalContent {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .modalHeader {
+    padding: 0.72rem;
+  }
+  
+  .modalBody {
+    padding: 0.72rem;
+  }
+  
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.54rem;
+    padding: 0.72rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal { 
+    width: 100vw; 
+    height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    gap: 0.108rem;
+  }
+  
+  .statsContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .tableContainer {
+    margin: 0 calc(-1 * 0.72rem);
+    border-radius: 0;
+  }
+  
+  .table {
+    min-width: 600px;
+  }
+  
+  /* Modal en móviles */
+  .modalContent {
+    width: 98%;
+    margin: 1%;
+  }
+}

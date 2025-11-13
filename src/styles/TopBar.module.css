@@ -1,0 +1,650 @@
+/* ====================
+   ESTRUCTURA PRINCIPAL
+   ==================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--topbar-height);
+  background: var(--new-light-bg);
+  border-bottom: 1px solid var(--new-light-border);
+  box-shadow: var(--light-shadow);
+  z-index: 1000;
+  transition: all var(--transition-speed) ease;
+}
+
+.topbar.darkMode {
+  background: var(--new-dark-bg);
+  border-bottom: 1px solid var(--new-dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.topbarContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 1.5rem;
+}
+
+/* ====================
+   SECCIÓN CENTRAL (BUSCADOR)
+   ==================== */
+.centerSection {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 2rem;
+}
+
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--new-light-text-secondary);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.darkMode .searchIcon {
+  color: var(--new-dark-text-secondary);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.5rem;
+  border: 1px solid var(--new-light-border);
+  border-radius: var(--border-radius);
+  background-color: var(--new-light-hover-bg);
+  color: var(--new-light-text);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.darkMode .searchInput {
+  border: 1px solid var(--new-dark-border);
+  background-color: var(--new-dark-hover-bg);
+  color: var(--new-dark-text);
+}
+
+.searchInput:focus {
+  border-color: var(--new-light-primary);
+  background-color: var(--new-light-bg);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+.darkMode .searchInput:focus {
+  border-color: var(--new-dark-primary);
+  background-color: var(--new-dark-bg);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.searchInput:focus + .searchIcon {
+  color: var(--new-light-primary);
+}
+
+.darkMode .searchInput:focus + .searchIcon {
+  color: var(--new-dark-primary);
+}
+
+.searchInput::placeholder {
+  color: var(--new-light-text-secondary);
+}
+
+.darkMode .searchInput::placeholder {
+  color: var(--new-dark-text-secondary);
+}
+
+/* ====================
+   SECCIÓN DERECHA (ACCIONES)
+   ==================== */
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: transparent;
+  color: var(--new-light-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.darkMode .actionButton {
+  color: var(--new-dark-text-secondary);
+}
+
+.actionButton:hover {
+  color: var(--new-light-primary);
+  background-color: var(--new-light-hover-bg);
+}
+
+.darkMode .actionButton:hover {
+  color: var(--new-dark-primary);
+  background-color: var(--new-dark-hover-bg);
+}
+
+.notificationButton {
+  position: relative;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  background: #f59e0b;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  min-width: 1rem;
+  height: 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+}
+
+/* ====================
+   PERFIL DE USUARIO
+   ==================== */
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profileButton:hover {
+  background-color: var(--new-light-hover-bg);
+}
+
+.darkMode .profileButton:hover {
+  background-color: var(--new-dark-hover-bg);
+}
+
+.userAvatar {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--new-light-primary), var(--new-light-primary-hover));
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.darkMode .userAvatar {
+  background: linear-gradient(135deg, var(--new-dark-primary), var(--new-dark-primary-hover));
+}
+
+.avatarText {
+  color: white;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--new-light-text);
+  line-height: 1.2;
+}
+
+.darkMode .userName {
+  color: var(--new-dark-text);
+}
+
+.userRole {
+  font-size: 0.75rem;
+  color: var(--new-light-text-secondary);
+  line-height: 1;
+}
+
+.darkMode .userRole {
+  color: var(--new-dark-text-secondary);
+}
+
+.dropdownIcon {
+  color: var(--new-light-text-secondary);
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.darkMode .dropdownIcon {
+  color: var(--new-dark-text-secondary);
+}
+
+.dropdownIcon.rotated {
+  transform: rotate(180deg);
+}
+
+/* ====================
+   DROPDOWNS
+   ==================== */
+.dropdown {
+  position: relative;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 280px;
+  background-color: var(--new-light-bg);
+  border: 1px solid var(--new-light-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--light-shadow);
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+}
+
+.darkMode .dropdownMenu {
+  background-color: var(--new-dark-bg);
+  border: 1px solid var(--new-dark-border);
+  box-shadow: var(--dark-shadow);
+}
+
+.dropdown:hover .dropdownMenu,
+.dropdown:focus-within .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownHeader {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--new-light-border);
+}
+
+.darkMode .dropdownHeader {
+  border-bottom: 1px solid var(--new-dark-border);
+}
+
+.dropdownHeader h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--new-light-text);
+}
+
+.darkMode .dropdownHeader h4 {
+  color: var(--new-dark-text);
+}
+
+.profileHeader {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--new-light-border);
+}
+
+.darkMode .profileHeader {
+  border-bottom: 1px solid var(--new-dark-border);
+}
+
+.profileInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profileAvatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--new-light-primary), var(--new-light-primary-hover));
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.darkMode .profileAvatar {
+  background: linear-gradient(135deg, var(--new-dark-primary), var(--new-dark-primary-hover));
+}
+
+.profileAvatarText {
+  color: white;
+}
+
+.profileDetails h4 {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--new-light-text);
+}
+
+.darkMode .profileDetails h4 {
+  color: var(--new-dark-text);
+}
+
+.profileDetails p {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8rem;
+  color: var(--new-light-text-secondary);
+}
+
+.darkMode .profileDetails p {
+  color: var(--new-dark-text-secondary);
+}
+
+.statusBadge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.dropdownContent {
+  padding: 0.5rem;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--new-light-text);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.darkMode .dropdownItem {
+  color: var(--new-dark-text);
+}
+
+.dropdownItem:hover {
+  background-color: var(--new-light-hover-bg);
+  color: var(--new-light-primary);
+}
+
+.darkMode .dropdownItem:hover {
+  background-color: var(--new-dark-hover-bg);
+  color: var(--new-dark-primary);
+}
+
+.logoutItem:hover {
+  color: #ef4444;
+}
+
+.dropdownSeparator {
+  margin: 0.5rem 0;
+  border: none;
+  border-top: 1px solid var(--new-light-border);
+}
+
+.darkMode .dropdownSeparator {
+  border-top: 1px solid var(--new-dark-border);
+}
+
+/* ====================
+   NOTIFICACIONES - MÁS PEQUEÑAS
+   ==================== */
+.noNotifs {
+  padding: 1rem;
+  text-align: center;
+  color: var(--new-light-text-secondary);
+  font-size: 0.8rem;
+}
+
+.darkMode .noNotifs {
+  color: var(--new-dark-text-secondary);
+}
+
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--new-light-border);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.darkMode .notificationItem {
+  border-bottom: 1px solid var(--new-dark-border);
+}
+
+.notificationItem:last-child {
+  border-bottom: none;
+}
+
+.notificationItem:hover {
+  background-color: var(--new-light-hover-bg);
+}
+
+.darkMode .notificationItem:hover {
+  background-color: var(--new-dark-hover-bg);
+}
+
+.notificationItem.unread {
+  background-color: rgba(30, 64, 175, 0.03);
+}
+
+.darkMode .notificationItem.unread {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.notificationIcon {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--new-light-primary), var(--new-light-primary-hover));
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.darkMode .notificationIcon {
+  background: linear-gradient(135deg, var(--new-dark-primary), var(--new-dark-primary-hover));
+}
+
+.notificationText {
+  flex: 1;
+  min-width: 0;
+}
+
+.notificationText p {
+  margin: 0 0 0.1rem 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--new-light-text);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+.darkMode .notificationText p {
+  color: var(--new-dark-text);
+}
+
+.notificationText span {
+  font-size: 0.7rem;
+  color: var(--new-light-text-secondary);
+  line-height: 1;
+}
+
+.darkMode .notificationText span {
+  color: var(--new-dark-text-secondary);
+}
+
+.dropdownFooter {
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--new-light-border);
+}
+
+.darkMode .dropdownFooter {
+  border-top: 1px solid var(--new-dark-border);
+}
+
+.viewAllButton {
+  width: 100%;
+  padding: 0.45rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--new-light-primary);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.darkMode .viewAllButton {
+  background-color: var(--new-dark-primary);
+}
+
+.viewAllButton:hover {
+  background-color: var(--new-light-primary-hover);
+}
+
+.darkMode .viewAllButton:hover {
+  background-color: var(--new-dark-primary-hover);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .topbar {
+    left: 0;
+  }
+  
+  .centerSection {
+    padding: 0 1rem;
+  }
+  
+  .searchContainer {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbarContainer {
+    padding: 0 1rem;
+  }
+  
+  .centerSection {
+    padding: 0 0.5rem;
+  }
+  
+  .searchContainer {
+    max-width: 280px;
+  }
+  
+  .searchInput {
+    padding: 0.6rem 1rem 0.6rem 2.2rem;
+  }
+  
+  .rightSection {
+    gap: 0rem;
+  }
+  
+  .profileButton .userInfo {
+    display: none;
+  }
+  
+  .profileButton .dropdownIcon {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbarContainer {
+    padding: 0 0.5rem;
+  }
+  
+  .searchContainer {
+    max-width: 100px;
+    left: 25px;
+  }
+  
+  .searchInput {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.8rem 0.5rem 2rem;
+  }
+  
+  .searchIcon {
+    left: 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .actionButton {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+  
+  .notificationBadge {
+    top: 0.1rem;
+    right: 0.1rem;
+  }
+  
+  .dropdownMenu {
+    min-width: 240px;
+  }
+  
+  .notificationItem {
+    padding: 0.4rem 0.5rem;
+    gap: 0.4rem;
+  }
+  
+  .notificationIcon {
+    width: 20px;
+    height: 20px;
+    font-size: 0.6rem;
+  }
+  
+  .notificationText p {
+    font-size: 0.75rem;
+  }
+  
+  .notificationText span {
+    font-size: 0.65rem;
+  }
+}

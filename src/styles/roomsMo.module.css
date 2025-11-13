@@ -1,0 +1,554 @@
+/* Estilos del modal */
+.modalOverlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: rgba(0, 0, 0, 0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1100;
+backdrop-filter: blur(1.8px);
+animation: fadeIn 0.225s ease;
+}
+
+.modal {
+background-color: var(--light-bg);
+border-radius: 5.76px;
+box-shadow: var(--light-shadow);
+width: 360px;
+max-width: 95%;
+max-height: 90vh;
+overflow-y: auto;
+}
+
+.modalHeader {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.54rem 0.9rem;
+border-bottom: 3px solid #2c82f3;
+background-color: #f8f9fa;
+}
+
+.modalHeader h2 {
+margin: 0;
+font-size: 1.125rem;
+color: var(--light-text);
+font-weight: 600;
+}
+
+.closeButton {
+background: #6c757d;
+border: none;
+color: white;
+width: 20.16px;
+height: 20.16px;
+border-radius: 2.88px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.2s;
+}
+
+.closeButton:hover {
+background-color: #5a6268;
+}
+
+/* Formulario del modal */
+.form {
+padding: 0.9rem 0;
+}
+
+.formGroup {
+margin-bottom: 0.9rem;
+padding: 0 0.9rem;
+}
+
+.formGroup label {
+display: block;
+margin-bottom: 0.36rem;
+font-size: 0.765rem;
+color: var(--light-text);
+font-weight: 500;
+}
+
+.formGroup input,
+.formGroup select {
+width: 100%;
+padding: 0.54rem;
+border: 1px solid var(--light-border);
+border-radius: 4.32px;
+font-size: 0.81rem;
+color: var(--light-text);
+transition: border-color 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+outline: none;
+border-color: var(--light-primary);
+box-shadow: 0 0 0 1.44px rgba(44, 130, 243, 0.2);
+}
+
+.formActions {
+display: flex;
+justify-content: flex-end;
+padding: 0.9rem;
+gap: 0.72rem;
+border-top: 1px solid var(--light-border);
+}
+
+.cancelButton, .submitButton {
+padding: 0.432rem 0.72rem;
+border-radius: 4.32px;
+font-size: 0.765rem;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+gap: 0.36rem;
+border: none;
+}
+
+.cancelButton {
+background-color: var(--btn-cancel-bg);
+color: white;
+}
+
+.cancelButton:hover {
+background-color: var(--btn-cancel-hover);
+}
+
+.submitButton {
+background-color: var(--btn-submit-bg);
+color: white;
+}
+
+.submitButton:hover {
+background-color: var(--btn-submit-hover);
+}
+
+.submitButton:disabled, .cancelButton:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+}
+
+/* Estilos para los inputs con iconos */
+.inputWithIcon {
+position: relative;
+display: flex;
+align-items: center;
+}
+
+.inputWithIcon svg {
+position: absolute;
+left: 9px;
+color: var(--light-text-secondary);
+}
+
+/* Animación */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-7.2px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilos del modal mejorados y compactos */
+.modalContent {
+background-color: white;
+border-radius: 7.2px;
+box-shadow: 0 5.4px 14.4px rgba(0, 0, 0, 0.15);
+width: 495px;
+max-width: 95%;
+max-height: 85vh;
+overflow-y: auto;
+animation: slideIn 0.225s ease;
+scrollbar-width: thin;
+scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.modalContent::-webkit-scrollbar {
+width: 5.4px;
+height: 5.4px;
+}
+
+.modalContent::-webkit-scrollbar-track {
+background: transparent;
+border-radius: 3.6px;
+}
+
+.modalContent::-webkit-scrollbar-thumb {
+background-color: rgba(0, 0, 0, 0.2);
+border-radius: 3.6px;
+transition: background-color 0.18s ease;
+}
+
+.modalContent::-webkit-scrollbar-thumb:hover {
+background-color: rgba(0, 0, 0, 0.36);
+}
+
+.modalTitle {
+margin: 0;
+font-size: 0.99rem;
+color: var(--light-text);
+font-weight: 600;
+}
+
+.modalBody {
+padding: 0.9rem;
+overflow-x: hidden;
+}
+
+.modalLoading {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 1.8rem 0.9rem;
+color: var(--light-text-secondary);
+gap: 0.72rem;
+}
+
+.modalLoading svg {
+font-size: 1.62rem;
+color: var(--light-primary);
+}
+
+/* Mensajes de estado */
+.successMessage, .errorMessage {
+border-radius: 2.88px;
+padding: 8.64px 11.52px;
+margin-bottom: 14.4px;
+display: flex;
+align-items: center;
+font-size: 12.6px;
+font-weight: 500;
+box-shadow: 0 1.44px 2.88px rgba(0, 0, 0, 0.05);
+animation: fadeIn 0.3s ease-in-out;
+}
+
+.successMessage {
+background-color: #e6f7e6;
+color: #2e7d32;
+border: 1px solid #4caf50;
+}
+
+.errorMessage {
+background-color: #fdecea;
+color: #d32f2f;
+border: 1px solid #f44336;
+}
+
+.successMessage svg, .errorMessage svg {
+margin-right: 7.2px;
+font-size: 14.4px;
+}
+
+/* Animaciones adicionales para el modal */
+@keyframes slideIn {
+from { transform: translateY(-18px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive para el modal */
+@media (max-width: 768px) {
+.modalContent {
+width: 95%;
+max-height: 80vh;
+}
+}
+
+@media (max-width: 480px) {
+.modal {
+width: 95%;
+}
+}
+
+/* Estilos adicionales para RoomImagesModal */
+
+/* Sección de Upload */
+.uploadSection {
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.uploadSection h3 {
+  margin-top: 0;
+  margin-bottom: 0.72rem;
+  font-size: 1rem;
+  color: var(--light-text);
+}
+
+.uploadContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.08rem;
+  border: 1px dashed var(--light-border);
+  border-radius: 4.32px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.uploadButton {
+  padding: 0.54rem 1.08rem;
+  background-color: var(--btn-submit-bg);
+  color: white;
+  border: none;
+  border-radius: 4.32px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.54rem;
+  transition: background-color 0.2s;
+}
+
+.uploadButton:hover {
+  background-color: var(--btn-submit-hover);
+}
+
+.uploadButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.uploadHelp {
+  margin-top: 0.72rem;
+  font-size: 0.765rem;
+  color: var(--light-text-secondary);
+  text-align: center;
+}
+
+/* Galería de imágenes */
+.imagesGallery {
+  padding: 0.9rem;
+}
+
+.imagesGallery h3 {
+  margin-top: 0;
+  margin-bottom: 0.72rem;
+  font-size: 1rem;
+  color: var(--light-text);
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.8rem;
+  gap: 0.9rem;
+  color: var(--light-text-secondary);
+}
+
+.noImagesMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.8rem;
+  text-align: center;
+  color: var(--light-text-secondary);
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 4.32px;
+  border: 1px dashed var(--light-border);
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.imageCard {
+  position: relative;
+  background-color: white;
+  border-radius: 4.32px;
+  overflow: hidden;
+  box-shadow: 0 2.16px 4.32px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.imageCard:hover {
+  transform: translateY(-2.16px);
+  box-shadow: 0 4.32px 8.64px rgba(0, 0, 0, 0.12);
+}
+
+.imageContainer {
+  position: relative;
+  padding-top: 75%; /* Aspect ratio 4:3 */
+  overflow: hidden;
+}
+
+.roomImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.imageCard:hover .roomImage {
+  transform: scale(1.05);
+}
+
+.primaryBadge {
+  position: absolute;
+  top: 0.54rem;
+  left: 0.54rem;
+  background-color: var(--btn-submit-bg);
+  color: white;
+  padding: 0.27rem 0.54rem;
+  border-radius: 2.88px;
+  font-size: 0.675rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.27rem;
+}
+
+.imageActions {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.54rem;
+  background-color: #f8f9fa;
+}
+
+.setPrimaryButton, .deleteImageButton {
+  width: 2.16rem;
+  height: 2.16rem;
+  border: none;
+  border-radius: 2.88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.setPrimaryButton {
+  background-color: var(--btn-edit-bg);
+  color: var(--light-text);
+}
+
+.setPrimaryButton:hover {
+  background-color: var(--btn-edit-hover);
+}
+
+.deleteImageButton {
+  background-color: var(--btn-delete-bg);
+  color: white;
+}
+
+.deleteImageButton:hover {
+  background-color: var(--btn-delete-hover);
+}
+
+.setPrimaryButton:disabled, .deleteImageButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tarjeta de agregar imagen */
+.addImageCard {
+  border: 1px dashed var(--light-border);
+  background-color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 150px;
+}
+
+.addImageButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.08rem;
+  gap: 0.54rem;
+  color: var(--light-text-secondary);
+  transition: color 0.2s;
+}
+
+.addImageButton:hover {
+  color: var(--light-primary);
+}
+
+.addImageButton p {
+  margin: 0;
+  font-size: 0.81rem;
+}
+
+/* Botón para cerrar modal */
+.closeModalButton {
+  background-color: var(--btn-cancel-bg);
+  color: white;
+  border: none;
+  border-radius: 4.32px;
+  padding: 0.54rem 1.08rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s;
+}
+
+.closeModalButton:hover {
+  background-color: var(--btn-cancel-hover);
+}
+
+.closeModalButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estilos para scrollbar más pequeño y discreto */
+.modal::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 2px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background-color: var(--light-scrollbar);
+  border-radius: 2px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background-color: var(--light-primary);
+}
+
+/* Estilos para Firefox */
+.modal {
+  scrollbar-width: thin;
+  scrollbar-color: var(--light-scrollbar) transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .imageGrid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .imageGrid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}

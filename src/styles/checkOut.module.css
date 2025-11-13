@@ -1,0 +1,441 @@
+/* Layout principal */
+.container {
+width: calc(100% - var(--sidebar-width));
+margin-left: var(--sidebar-width);
+height: calc(100% - var(--topbar-height));
+margin-top: var(--topbar-height);
+padding: 1.08rem;
+transition: all var(--transition-speed) ease;
+}
+
+/* Header row para título y selector de piso */
+.headerRow {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1.08rem;
+padding-bottom: 0.54rem;
+border-bottom: 2.7px solid #2c82f3;
+}
+
+/* Título de página */
+.title {
+color: var(--light-text);
+font-size: 1.35rem;
+font-weight: 600;
+margin: 0;
+padding: 0;
+}
+
+/* Selector de piso */
+.floorSelector {
+display: flex;
+align-items: center;
+gap: 0.72rem;
+}
+
+.floorSelector label {
+font-size: 0.81rem;
+font-weight: 500;
+color: var(--light-text);
+}
+
+.floorSelector select {
+padding: 0.36rem 0.72rem;
+border: 0.9px solid var(--light-border);
+border-radius: 3.6px;
+font-size: 0.81rem;
+background-color: white;
+color: var(--light-text);
+min-width: 162px;
+cursor: pointer;
+}
+
+.floorSelector select:focus {
+outline: none;
+border-color: var(--light-primary);
+box-shadow: 0 0 0 1.8px rgba(44, 130, 243, 0.2);
+}
+
+/* Tabla de habitaciones */
+.roomsTableContainer {
+margin-top: 1.08rem;
+overflow-x: auto;
+}
+
+.roomsTable {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+box-shadow: var(--light-shadow);
+border-radius: 5.4px;
+overflow: hidden;
+}
+
+.roomsTable thead {
+background-color: var(--table-header-bg);
+}
+
+.roomsTable th {
+padding: 0.5rem; /* Espacio reducido adicional en el encabezado */
+text-align: left;
+color: var(--table-header-text);
+font-size: 0.765rem;
+font-weight: 600;
+}
+
+.roomsTable td {
+padding: 0.2rem; /* Espacio reducido adicional en las celdas */
+border-bottom: 0.9px solid var(--light-border);
+color: var(--light-text);
+font-size: 0.81rem;
+}
+
+/* Deshabilitado el efecto hover */
+.roomsTable tr:hover {
+background-color: transparent;
+}
+
+.roomsTable tr:last-child td {
+border-bottom: none;
+}
+
+/* Botón de Check-Out */
+.checkOutButton {
+background-color: var(--checkout-button-bg);
+color: white;
+border: none;
+border-radius: 3.6px;
+padding: 0.36rem 0.72rem;
+font-size: 0.765rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 0.36rem;
+transition: background-color 0.18s;
+}
+
+.checkOutButton:hover {
+background-color: var(--checkout-button-hover);
+}
+
+/* Mensajes de estado */
+.successMessage, .errorMessage {
+border-radius: 3.6px;
+padding: 0.72rem 0.9rem;
+margin-bottom: 0.9rem;
+display: flex;
+align-items: center;
+font-size: 0.81rem;
+animation: fadeIn 0.27s ease-in-out;
+}
+
+.successMessage {
+background-color: #e6f7e6;
+color: #2e7d32;
+border: 0.9px solid #4caf50;
+}
+
+.errorMessage {
+background-color: #fdecea;
+color: #d32f2f;
+border: 0.9px solid #f44336;
+}
+
+.successMessage svg, .errorMessage svg {
+margin-right: 0.45rem;
+}
+
+/* Estado de carga */
+.loading, .loadingContainer {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.45rem;
+padding: 0.9rem;
+color: var(--light-text-secondary);
+font-size: 0.81rem;
+}
+
+.loadingContainer {
+height: 90vh;
+}
+
+/* Mensaje de no hay habitaciones */
+.noRoomsMessage {
+text-align: center;
+padding: 1.35rem !important;
+color: var(--light-text-secondary) !important;
+font-style: italic;
+}
+
+/* Modal de Check-Out */
+.modalOverlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: rgba(0, 0, 0, 0.5);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1100;
+}
+
+.modalContent {
+background-color: white;
+border-radius: 7.2px;
+box-shadow: var(--light-shadow);
+width: 450px; /* 10% menos de 500px */
+max-width: 95%;
+max-height: 90vh;
+overflow-y: auto;
+animation: modalFadeIn 0.27s ease-out;
+}
+
+.modalHeader {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0.9rem;
+border-bottom: 2.7px solid #2c82f3;
+background-color: #f8f9fa;
+}
+
+.modalHeader h2 {
+margin: 0;
+font-size: 1.125rem;
+color: var(--light-text);
+font-weight: 600;
+}
+
+.closeButton {
+background: var(--cancel-button-bg);
+border: none;
+color: white;
+width: 21.6px;
+height: 21.6px;
+border-radius: 3.6px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: background-color 0.18s;
+}
+
+.closeButton:hover {
+background-color: var(--cancel-button-hover);
+}
+
+.modalBody {
+padding: 0.9rem;
+}
+
+.roomInfo {
+background-color: #f8f9fa;
+border: 0.9px solid var(--light-border);
+border-radius: 5.4px;
+padding: 0.9rem;
+margin-bottom: 0.9rem;
+}
+
+.roomInfo h3 {
+margin-top: 0;
+margin-bottom: 0.45rem;
+font-size: 0.99rem;
+color: var(--light-text);
+}
+
+.roomInfo p {
+margin: 0.36rem 0;
+font-size: 0.81rem;
+color: var(--light-text-secondary);
+}
+
+.confirmationBox {
+background-color: rgba(255, 193, 7, 0.1);
+border: 0.9px solid #ffc107;
+border-radius: 5.4px;
+padding: 0.9rem;
+margin: 0.9rem 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+
+.confirmationBox svg {
+color: #e0a800;
+margin-bottom: 0.45rem;
+}
+
+.confirmationBox p {
+margin: 0.36rem 0;
+font-size: 0.81rem;
+color: var(--light-text);
+}
+
+.modalFooter {
+display: flex;
+justify-content: flex-end;
+gap: 0.72rem;
+padding: 0.9rem;
+border-top: 0.9px solid var(--light-border);
+background-color: #f8f9fa;
+}
+
+.cancelButton, .confirmButton {
+padding: 0.45rem 0.9rem;
+border-radius: 3.6px;
+font-size: 0.81rem;
+font-weight: 500;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 0.36rem;
+transition: background-color 0.18s;
+}
+
+.cancelButton {
+background-color: var(--cancel-button-bg);
+border: none;
+color: white;
+}
+
+.cancelButton:hover {
+background-color: var(--cancel-button-hover);
+}
+
+.confirmButton {
+background-color: var(--confirm-button-bg);
+border: none;
+color: white;
+}
+
+.confirmButton:hover {
+background-color: var(--confirm-button-hover);
+}
+
+.confirmButton:disabled, .cancelButton:disabled {
+opacity: 0.7;
+cursor: not-allowed;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-7.2px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalFadeIn {
+from { opacity: 0; transform: translateY(-18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+.container {
+    width: calc(100% - var(--sidebar-collapsed-width));
+    margin-left: var(--sidebar-collapsed-width);
+}
+}
+
+@media (max-width: 768px) {
+.container {
+    width: 100%;
+    margin-left: 0;
+    padding: 0.72rem;
+    padding-top: 2.88rem;
+}
+.roomsTable { font-size: 0.765rem; }
+.headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.72rem;
+}
+.floorSelector {
+    width: 100%;
+}
+.floorSelector select { width: 100%; }
+}
+
+@media (max-width: 576px) {
+.modalContent { width: 95%; }
+.roomInfo, .confirmationBox { padding: 0.72rem; }
+.modalBody, .modalHeader, .modalFooter { padding: 0.72rem; }
+}
+
+/* Caja de advertencia para check-out anticipado */
+.warningBox {
+  background-color: rgba(255, 87, 34, 0.1);
+  border: 0.9px solid #ff5722;
+  border-radius: 5.4px;
+  padding: 0.9rem;
+  margin: 0.9rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.warningBox svg {
+  color: #ff5722;
+  margin-bottom: 0.45rem;
+}
+
+.warningBox h3 {
+  margin: 0 0 0.45rem 0;
+  font-size: 0.99rem;
+  color: #d84315;
+  font-weight: 600;
+}
+
+.warningBox p {
+  margin: 0.36rem 0;
+  font-size: 0.81rem;
+  color: var(--light-text);
+}
+
+/* Botón de advertencia para check-out forzado */
+.warningButton {
+  background-color: #ff5722;
+  border: none;
+  color: white;
+  padding: 0.45rem 0.9rem;
+  border-radius: 3.6px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+  transition: background-color 0.18s;
+}
+
+.warningButton:hover {
+  background-color: #e64a19;
+}
+
+.warningButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Mensaje de advertencia temprana */
+.earlyWarning {
+  background-color: rgba(255, 193, 7, 0.2);
+  border: 0.9px solid #ffc107;
+  border-radius: 3.6px;
+  padding: 0.54rem;
+  margin-top: 0.54rem;
+  font-size: 0.765rem !important;
+  color: #e0a800 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.earlyWarning svg {
+  color: #e0a800;
+}
